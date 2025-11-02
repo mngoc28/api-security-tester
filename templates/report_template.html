@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>API Security Scan Report</title>
+  <style>
+    body{font-family:Segoe UI,Arial;padding:18px}
+    table{border-collapse:collapse;width:100%}
+    th,td{border:1px solid #ddd;padding:8px}
+    th{background:#f4f4f4}
+    tr:nth-child(even){background:#f9f9f9}
+    .warn{background:#fff4cc}
+    .high{background:#ffdddd}
+    pre{white-space:pre-wrap;word-break:break-word}
+  </style>
+</head>
+<body>
+  <h1>API Security Scan Report</h1>
+  <p>Base URL: {{ base_url }}</p>
+
+  <h2>Endpoint baseline results</h2>
+  <table>
+    <tr><th>Endpoint</th><th>Auth</th><th>NoAuth</th><th>Issue</th><th>Reason</th></tr>
+    {% for r in baseline %}
+    <tr {% if r.possible_issue %}class="warn"{% endif %}>
+      <td>{{ r.endpoint }}</td>
+      <td>{{ r.auth_status }}</td>
+      <td>{{ r.noauth_status }}</td>
+      <td>{{ r.possible_issue }}</td>
+      <td>{{ r.reason }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Findings</h2>
+  {% if findings|length == 0 %}
+    <p>No findings detected.</p>
+  {% else %}
+    <ul>
+    {% for f in findings %}
+      <li><b>{{ f.type }}</b> - {{ f.endpoint }} - {{ f.details|default('') }}
+        <pre>{{ f.evidence|tojson(indent=2) }}</pre>
+      </li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+</body>
+</html>

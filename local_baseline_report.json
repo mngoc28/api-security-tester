@@ -1,0 +1,65 @@
+{
+  "base_url": "http://127.0.0.1:8000/api/v1",
+  "baseline": [
+    {
+      "endpoint": "GET /user/profile",
+      "auth_status": 500,
+      "noauth_status": 500,
+      "possible_issue": false,
+      "reason": "Auth:500, NoAuth:500, diff:False",
+      "auth_body": {
+        "success": false,
+        "message": "Token not provided",
+        "data": null
+      },
+      "noauth_body": {
+        "success": false,
+        "message": "Token not provided",
+        "data": null
+      }
+    },
+    {
+      "endpoint": "GET /user/profile/1",
+      "auth_status": 500,
+      "noauth_status": 500,
+      "possible_issue": false,
+      "reason": "Auth:500, NoAuth:500, diff:False",
+      "auth_body": {
+        "success": false,
+        "message": "Token not provided",
+        "data": null
+      },
+      "noauth_body": {
+        "success": false,
+        "message": "Token not provided",
+        "data": null
+      }
+    },
+    {
+      "endpoint": "PUT /user/profile",
+      "skipped": true,
+      "reason": "Write tests disabled (ALLOW_WRITE_TESTS=False)"
+    },
+    {
+      "endpoint": "DELETE /user/profile",
+      "skipped": true,
+      "reason": "Write tests disabled (ALLOW_WRITE_TESTS=False)"
+    },
+    {
+      "endpoint": "PUT /user/profile/change-password",
+      "skipped": true,
+      "reason": "Write tests disabled (ALLOW_WRITE_TESTS=False)"
+    },
+    {
+      "endpoint": "POST /login",
+      "skipped": true,
+      "reason": "Write tests disabled (ALLOW_WRITE_TESTS=False)"
+    },
+    {
+      "endpoint": "POST /register",
+      "skipped": true,
+      "reason": "Write tests disabled (ALLOW_WRITE_TESTS=False)"
+    }
+  ],
+  "findings": []
+}

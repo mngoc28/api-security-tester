@@ -1,0 +1,4 @@
+httpx>=0.24.1
+deepdiff>=6.0.0
+python-dotenv>=1.0.0
+jinja2>=3.0
