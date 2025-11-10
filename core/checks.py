@@ -3,7 +3,9 @@ from deepdiff import DeepDiff
 from typing import Optional
 from core.utils import logger
 from config import settings
+from config.safe_mode import is_safe_to_test
 import time
+import re
 
 RATE_LIMIT_SLEEP = 0.25
 ALLOW_WRITE_TESTS = settings.ALLOW_WRITE_TESTS
@@ -21,6 +23,21 @@ def baseline_auth_check(method: str, path: str, token: Optional[str] = None, par
             "skipped": True,
             "reason": "Write tests disabled (ALLOW_WRITE_TESTS=False)"
         }
+    
+    # Extract resource ID from path (e.g., /users/1, /jobs/5)
+    resource_id = None
+    match = re.search(r'/(\d+)(?:/|$)', path)
+    if match:
+        resource_id = match.group(1)
+    
+    # Safe mode check - prevent operations on protected resources
+    if not is_safe_to_test(method, path, resource_id):
+        return {
+            "endpoint": f"{method} {path}",
+            "skipped": True,
+            "reason": f"Protected resource (ID: {resource_id}) - safe mode enabled"
+        }
+    
     headers_auth = {"Authorization": f"Bearer {token}"} if token else {}
     headers_noauth = {}
 
