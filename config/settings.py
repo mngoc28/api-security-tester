@@ -1,17 +1,31 @@
 REPORTS_DIR = "reports"
 LOG_LEVEL = "INFO"
-ALLOW_WRITE_TESTS = True
+ALLOW_WRITE_TESTS = False  # Disabled to prevent data deletion
 TEST_EMAIL = "admin@gmail.com"
-TEST_PASSWORD = "11111111"
-AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL3YxL2xvZ2luIiwiaWF0IjoxNzYyMDY3Mjk0LCJleHAiOjE3NjIwNzA4OTQsIm5iZiI6MTc2MjA2NzI5NCwianRpIjoid3JTR2NMZzhETFJXbmZOcyIsInN1YiI6IjEzMiIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.TvV1Wx-cTnuLJpo9ATCF4tYvGTeQPihDMVfsEdOJDd8"
+TEST_PASSWORD = "123456"
+AUTH_TOKEN = ""
 SAMPLE_IDS = ["1", "2", "3"]
-ALLOW_TOKEN_TAMPER = False
-BASE_URL = "http://127.0.0.1:8000/api/v1"
+ALLOW_TOKEN_TAMPER = True  # Enable token manipulation tests
+BASE_URL = "http://127.0.0.1:8080/api/v1"
+
+# OpenAPI Specification
+OPENAPI_SPEC_PATH = "specs/openapi.yaml"
+
+# Test users with different roles
 TEST_USERS = [
-	{"email": "admin@example.com", "password": "secret", "role": "admin"}
+    {"email": "admin@gmail.com", "password": "123456", "role": "admin"},
+    {"email": "user1@gmail.com", "password": "123456", "role": "user"},
+    {"email": "hr1@gmail.com", "password": "123456", "role": "hr"},
+    {"email": "hr2@gmail.com", "password": "123456", "role": "hr"},  # HR của công ty khác để test cross-company
 ]
+
+# Login flow configuration
 LOGIN_FLOW = {
-	"endpoint": "/login",
-	"body_template": {"email": "", "password": ""},
-	"token_path": ["access_token", "token", "jwt"]
+    # use relative auth path; build_url will prepend BASE_URL
+    "endpoint": "/auth/login",
+    "method": "POST",
+    "content_type": "json",
+    "body_template": {"username": "", "password": ""},
+    "token_path": ["data.token", "accessToken", "access_token", "token"],
+    "headers": {"Content-Type": "application/json"}
 }
