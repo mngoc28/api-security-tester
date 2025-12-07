@@ -141,7 +141,11 @@ def test_horizontal_privilege_escalation(endpoint: str, method: str, user_tokens
                             "attacker_role": role,
                             "victim_resource_id": resource_id,
                             "method": method,
-                            "endpoint": test_endpoint
+                            "endpoint": test_endpoint,
+                            "expected_access": False,  # User KHÔNG NÊN truy cập được resource của người khác
+                            "actual_access": True,     # Nhưng thực tế ĐÃ truy cập được -> LỖ HỔNG!
+                            "expected_status": "403 Forbidden",
+                            "actual_status": resp.status_code
                         },
                         "evidence": {
                             "request": f"{method} {test_endpoint}",
@@ -226,8 +230,10 @@ def test_function_level_authorization(endpoints: List[Dict], tokens: Dict[str, s
                                     "role": role,
                                     "method": method,
                                     "endpoint": path,
-                                    "expected": "403 Forbidden",
-                                    "actual": resp.status_code
+                                    "expected_access": False,  # Non-admin KHÔNG NÊN truy cập admin functions
+                                    "actual_access": True,     # Nhưng thực tế ĐÃ truy cập được -> LỖ HỔNG!
+                                    "expected_status": "403 Forbidden",
+                                    "actual_status": resp.status_code
                                 },
                                 "evidence": {
                                     "request": f"{method} {path}",

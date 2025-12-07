@@ -85,8 +85,10 @@ def test_hr_resume_authorization(hr_token: str, user_token: str, admin_token: st
                             "details": {
                                 "role": "hr",
                                 "resume_id": resume_id,
-                                "expected": "403 Forbidden - HR không được phép xóa resume",
-                                "actual": f"{resp.status_code} - HR có thể xóa resume",
+                                "expected_access": False,  # HR KHÔNG NÊN xóa được resume
+                                "actual_access": True,     # Nhưng thực tế ĐÃ xóa được -> LỖ HỔNG!
+                                "expected_status": "403 Forbidden - HR không được phép xóa resume",
+                                "actual_status": f"{resp.status_code} - HR có thể xóa resume",
                                 "rule_violated": "HR_CANNOT_DELETE_RESUME"
                             },
                             "evidence": {
@@ -165,8 +167,10 @@ def test_hr_company_restrictions(hr_token: str, user_token: str = None) -> List[
                 "description": "HR có thể tạo company (vi phạm quy tắc phân quyền)",
                 "details": {
                     "role": "hr",
-                    "expected": "403 Forbidden - HR không được phép tạo company",
-                    "actual": f"{resp.status_code} - HR có thể tạo company",
+                    "expected_access": False,  # HR KHÔNG NÊN tạo được company
+                    "actual_access": True,     # Nhưng thực tế ĐÃ tạo được -> LỖ HỔNG!
+                    "expected_status": "403 Forbidden - HR không được phép tạo company",
+                    "actual_status": f"{resp.status_code} - HR có thể tạo company",
                     "rule_violated": "HR_CANNOT_CREATE_COMPANY"
                 },
                 "evidence": {
