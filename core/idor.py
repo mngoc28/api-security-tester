@@ -257,18 +257,35 @@ def check_idor(path_template: str, owner_token: Optional[str], attacker_token: O
                                     if field.lower() in str(body_att).lower():
                                         leaked_fields.append(field)
                             
+                            leaked_fields_str = ", ".join(leaked_fields[:5]) if leaked_fields else "userId, email, etc."
                             findings.append({
+                                "vulnerability": f"IDOR - Insecure Direct Object Reference",
                                 "type": "IDOR",
                                 "severity": "HIGH",
-                                "endpoint": f"GET {path_template}",
-                                "evidence": evidence,
-                                "details": f"Attacker có thể xem dữ liệu riêng tư của user khác (ID {tv}).",
+                                "endpoint": path_template,
+                                "method": "GET",
+                                "role": f"User {owner_id} (attacker)",
+                                "expected": f"User {owner_id} KHÔNG NÊN xem được data của user {tv} (HTTP 403)",
+                                "actual": f"User {owner_id} ĐÃ xem THÀNH CÔNG data của user {tv} (HTTP 200)",
+                                "evidence": f"Request: GET {path_template.replace('{id}', str(tv))} với token của user {owner_id}\n"\
+                                          f"Response: HTTP 200\n"\
+                                          f"Leaked sensitive fields: {leaked_fields_str}\n"\
+                                          f"Victim user ID: {tv}",
+                                "description": f"LỖ HỔNG IDOR: User {owner_id} có thể truy cập dữ liệu riêng tư của user {tv} bằng cách thay đổi ID trong URL. "\
+                                             f"API endpoint GET {path_template} không kiểm tra ownership, trả về HTTP 200 với dữ liệu nhạy cảm ({leaked_fields_str}). "\
+                                             f"Attacker có thể brute-force IDs từ 1..N để thu thập toàn bộ dữ liệu người dùng trong hệ thống.",
+                                "remediation": f"KHẨN CẤP: Thêm authorization check trong GET {path_template}:\n"\
+                                             f"1. Lấy current user ID từ JWT token\n"\
+                                             f"2. Lấy owner ID của resource từ database\n"\
+                                             f"3. So sánh: if (currentUserId != resource.getOwnerId() && !isAdmin()) {{ return 403; }}\n"\
+                                             f"4. Chỉ trả về data nếu user là owner hoặc admin\n"\
+                                             f"5. Log failed access attempts để detect attacks",
                                 "analysis": {
                                     "owner_id": owner_id,
                                     "accessed_id": tv,
                                     "data_identical": True,
                                     "is_user_specific": True,
-                                    "leaked_sensitive_fields": leaked_fields[:5],  # Top 5 leaked fields
+                                    "leaked_sensitive_fields": leaked_fields[:5],
                                     "vulnerability": "Attacker có thể truy cập tài nguyên của user khác mà không có quyền"
                                 }
                             })
@@ -289,12 +306,25 @@ def check_idor(path_template: str, owner_token: Optional[str], attacker_token: O
                                     if field.lower() in str(body_att).lower():
                                         sensitive_found.append(field)
                             
+                            sensitive_str = ", ".join(sensitive_found[:5]) if sensitive_found else "password, token, etc."
                             findings.append({
+                                "vulnerability": f"IDOR - Sensitive Data Leakage",
                                 "type": "IDOR",
                                 "severity": "MEDIUM",
-                                "endpoint": f"GET {path_template}",
-                                "evidence": evidence,
-                                "details": f"Attacker truy cập resource {tv} với dữ liệu nhạy cảm (khác với owner).",
+                                "endpoint": path_template,
+                                "method": "GET",
+                                "role": f"User {owner_id} (attacker)",
+                                "expected": f"User {owner_id} KHÔNG NÊN xem được sensitive data của resource {tv}",
+                                "actual": f"User {owner_id} nhận được data chứa sensitive fields: {sensitive_str}",
+                                "evidence": f"Request: GET {path_template.replace('{id}', str(tv))} với token của user {owner_id}\n"\
+                                          f"Response: HTTP 200 với sensitive data\n"\
+                                          f"Sensitive fields leaked: {sensitive_str}\n"\
+                                          f"Resource ID: {tv}",
+                                "description": f"IDOR với Sensitive Data Leakage: User {owner_id} truy cập resource {tv} và nhận được dữ liệu nhạy cảm ({sensitive_str}). "\
+                                             f"Mặc dù response khác với owner response, nhưng vẫn chứa sensitive information không nên public.",
+                                "remediation": f"1. Thêm authorization check cho GET {path_template}\n"\
+                                             f"2. Filter sensitive fields ({sensitive_str}) trước khi return response\n"\
+                                             f"3. Chỉ trả về public fields cho unauthorized users",
                                 "analysis": {
                                     "owner_id": owner_id,
                                     "accessed_id": tv,

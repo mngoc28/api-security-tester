@@ -49,11 +49,34 @@ def test_role_based_access_control(endpoint: str, method: str, tokens: Dict[str,
                 # Đặc biệt chú ý đến HR với resumes
                 severity = "CRITICAL" if role == "hr" and is_resume_endpoint(endpoint) else "HIGH"
                 
+                # Determine vulnerability type
+                if role in ['user', 'hr'] and method in ['GET', 'POST', 'PUT', 'DELETE']:
+                    vuln_name = "Vertical Privilege Escalation / RBAC Bypass"
+                else:
+                    vuln_name = "Broken Access Control / RBAC Bypass"
+                
                 findings.append({
+                    "vulnerability": vuln_name,
                     "type": "RBAC_BYPASS",
                     "severity": severity,
-                    "endpoint": f"{method} {endpoint}",
-                    "description": f"Role '{role}' truy cập được {endpoint} nhưng không có quyền",
+                    "endpoint": endpoint,
+                    "method": method,
+                    "role": f"Role: {role} (không có permission)",
+                    "expected": f"Role '{role}' KHÔNG NÊN có quyền {method} {endpoint} (HTTP 403)",
+                    "actual": f"Role '{role}' ĐÃ truy cập THÀNH CÔNG endpoint (HTTP {resp.status_code})",
+                    "evidence": f"Request: {method} {endpoint} với token role '{role}'\n"\
+                              f"Response: HTTP {resp.status_code}\n"\
+                              f"Permission check: FAILED - Role không có quyền nhưng vẫn access được",
+                    "description": f"LỖ HỔNG PHÂN QUYỀN: Role '{role}' không có permission để {method} {endpoint} theo cấu hình RBAC, "\
+                                 f"nhưng API vẫn cho phép truy cập (HTTP {resp.status_code}). "\
+                                 f"Đây là lỗ hổng Vertical Privilege Escalation - user với quyền thấp có thể thực hiện hành động của admin. "\
+                                 f"Attacker có thể khai thác để truy cập chức năng bị hạn chế.",
+                    "remediation": f"KHẨN CẤP: Implement Role-Based Access Control cho {method} {endpoint}:\n"\
+                                 f"1. Kiểm tra permissions của current user từ JWT token\n"\
+                                 f"2. Verify role '{role}' KHÔNG CÓ quyền {method} trên endpoint này\n"\
+                                 f"3. Return HTTP 403 Forbidden nếu role không có permission\n"\
+                                 f"4. Sử dụng @PreAuthorize annotation hoặc SecurityFilterChain\n"\
+                                 f"Ví dụ: @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") cho method này",
                     "details": {
                         "role": role,
                         "method": method,
@@ -61,12 +84,8 @@ def test_role_based_access_control(endpoint: str, method: str, tokens: Dict[str,
                         "expected_access": False,
                         "actual_access": True,
                         "expected_status": "403 Forbidden",
-                        "actual_status": resp.status_code
-                    },
-                    "evidence": {
-                        "request": f"{method} {endpoint}",
-                        "response_status": resp.status_code,
-                        "response_body": safe_json_response(resp)
+                        "actual_status": resp.status_code,
+                        "response_preview": safe_json_response(resp)[:500]
                     }
                 })
                 logger.warning(f"🔴 RBAC Bypass: {role} truy cập được {method} {endpoint}")
@@ -132,25 +151,35 @@ def test_horizontal_privilege_escalation(endpoint: str, method: str, user_tokens
                 # If can access others' resource -> Security issue!
                 if resp.status_code in [200, 201, 204]:
                     findings.append({
+                        "vulnerability": f"Horizontal Privilege Escalation (IDOR)",
                         "type": "HORIZONTAL_PRIVILEGE_ESCALATION",
                         "severity": "CRITICAL",
-                        "endpoint": f"{method} {test_endpoint}",
-                        "description": f"User {user_id} ({role}) có thể truy cập tài nguyên của user {resource_id}",
+                        "endpoint": test_endpoint,
+                        "method": method,
+                        "role": f"User {user_id} (Role: {role})",
+                        "expected": f"User {user_id} KHÔNG NÊN truy cập được resource của user {resource_id} (HTTP 403)",
+                        "actual": f"User {user_id} ĐÃ truy cập THÀNH CÔNG resource của user {resource_id} (HTTP {resp.status_code})",
+                        "evidence": f"Request: {method} {test_endpoint} với token của user {user_id}\nResponse: HTTP {resp.status_code}\nResource owner: User {resource_id}\nAttacker: User {user_id} (role: {role})",
+                        "description": f"LỖ HỔNG NGHIÊM TRỌNG: User {user_id} (vai trò: {role}) có thể truy cập và đọc dữ liệu của user {resource_id}. "\
+                                     f"API endpoint {method} {test_endpoint} không kiểm tra ownership, cho phép user này xem dữ liệu của user khác. "\
+                                     f"Đây là lỗ hổng Horizontal Privilege Escalation (IDOR) - attacker có thể brute-force resource IDs để truy cập toàn bộ dữ liệu người dùng khác.",
+                        "remediation": f"KHẨN CẤP: Thêm ownership validation trong API endpoint {method} {endpoint}:\n"\
+                                     f"1. Kiểm tra current user ID từ JWT token\n"\
+                                     f"2. So sánh với owner ID của resource\n"\
+                                     f"3. Chỉ cho phép access nếu current_user_id == resource_owner_id HOẶC user là admin\n"\
+                                     f"4. Return HTTP 403 Forbidden nếu không có quyền\n"\
+                                     f"Ví dụ code: if (currentUserId != resource.getOwnerId() && !isAdmin()) {{ throw new ForbiddenException(); }}",
                         "details": {
                             "attacker_user_id": user_id,
                             "attacker_role": role,
                             "victim_resource_id": resource_id,
                             "method": method,
                             "endpoint": test_endpoint,
-                            "expected_access": False,  # User KHÔNG NÊN truy cập được resource của người khác
-                            "actual_access": True,     # Nhưng thực tế ĐÃ truy cập được -> LỖ HỔNG!
+                            "expected_access": False,
+                            "actual_access": True,
                             "expected_status": "403 Forbidden",
-                            "actual_status": resp.status_code
-                        },
-                        "evidence": {
-                            "request": f"{method} {test_endpoint}",
-                            "response_status": resp.status_code,
-                            "response_body": safe_json_response(resp)
+                            "actual_status": resp.status_code,
+                            "response_preview": safe_json_response(resp)[:500]
                         }
                     })
                     logger.warning(f"🔴 Horizontal Escalation: User {user_id} truy cập resource {resource_id}")

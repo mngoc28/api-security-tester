@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Security Tester - Screenshots</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .screenshot-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .screenshot-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .screenshot {
+            width: 100%;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .workflow {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .workflow h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .workflow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e8eeff 100%);
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .cta-section {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-section h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-block pre {
+            margin: 0;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-number {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 API Security Tester</h1>
+            <p>Công cụ kiểm tra bảo mật API tự động với giao diện web hiện đại</p>
+        </div>
+
+        <!-- Features -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📁</div>
+                <h3>Upload Dễ Dàng</h3>
+                <p>Kéo thả file OpenAPI spec (JSON/YAML) để bắt đầu. Hỗ trợ drag & drop và click to upload.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Quản Lý Credentials</h3>
+                <p>Thêm nhiều tài khoản với role khác nhau. Test authorization giữa các user.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Chạy Test Nhanh</h3>
+                <p>Tự động test authentication, authorization, IDOR và nhiều lỗ hổng khác.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Báo Cáo Chi Tiết</h3>
+                <p>Thống kê theo mức độ nghiêm trọng. Export báo cáo HTML và JSON.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-time Progress</h3>
+                <p>Theo dõi tiến độ test real-time với progress bar và status updates.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>RESTful API</h3>
+                <p>Tích hợp dễ dàng với CI/CD. Sử dụng API endpoints để automation.</p>
+            </div>
+        </div>
+
+        <!-- Workflow -->
+        <div class="workflow">
+            <h2>📋 Quy Trình Sử Dụng</h2>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Upload OpenAPI Specification</h3>
+                        <p>Chọn file JSON hoặc YAML chứa API specification. Tool sẽ tự động parse và validate.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Cấu Hình Base URL</h3>
+                        <p>Nhập địa chỉ API cần test, ví dụ: http://127.0.0.1:8080/api/v1</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Thêm Credentials</h3>
+                        <p>Nhập thông tin đăng nhập với các role khác nhau: admin, user, hr, guest...</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Chọn Test Types</h3>
+                        <p>Chọn loại test muốn chạy: Authentication, Authorization, IDOR, HR Tests</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Chạy Test & Xem Kết Quả</h3>
+                        <p>Theo dõi tiến độ và xem báo cáo chi tiết với severity breakdown</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Start -->
+        <div class="screenshot-section">
+            <h2>🚀 Quick Start</h2>
+            
+            <h3>1. Cài đặt dependencies</h3>
+            <div class="code-block">
+                <pre>pip install -r requirements.txt</pre>
+            </div>
+
+            <h3>2. Khởi động web server</h3>
+            <div class="code-block">
+                <pre>python web_app.py</pre>
+            </div>
+
+            <h3>Hoặc trên Windows:</h3>
+            <div class="code-block">
+                <pre>start_web.bat</pre>
+            </div>
+
+            <h3>3. Mở trình duyệt</h3>
+            <div class="code-block">
+                <pre>http://127.0.0.1:5000</pre>
+            </div>
+        </div>
+
+        <!-- Features List -->
+        <div class="screenshot-section">
+            <h2>✨ Tính Năng Chính</h2>
+            
+            <h3>Security Tests:</h3>
+            <ul class="features-list">
+                <li>Authentication Tests - Missing auth, weak auth, token issues</li>
+                <li>Authorization Tests - Vertical/horizontal privilege escalation</li>
+                <li>IDOR Tests - Object reference manipulation</li>
+                <li>HR Tests - Cross-company data access</li>
+                <li>Mass Assignment - Parameter injection</li>
+                <li>Token Manipulation - JWT tampering</li>
+            </ul>
+
+            <h3>Reports:</h3>
+            <ul class="features-list">
+                <li>Overview Report - Tổng quan với statistics</li>
+                <li>Detail Report - Chi tiết từng vulnerability</li>
+                <li>JSON Export - Dữ liệu raw cho automation</li>
+                <li>Severity Classification - Critical, High, Medium, Low, Info</li>
+            </ul>
+
+            <h3>Web Interface:</h3>
+            <ul class="features-list">
+                <li>Drag & Drop file upload</li>
+                <li>Multiple credentials management</li>
+                <li>Real-time progress tracking</li>
+                <li>Interactive results dashboard</li>
+                <li>One-click report download</li>
+            </ul>
+        </div>
+
+        <!-- API Usage -->
+        <div class="screenshot-section">
+            <h2>🔧 API Usage</h2>
+            <p>Tích hợp vào automation/CI-CD:</p>
+
+            <div class="code-block">
+                <pre>import requests
+
+# 1. Upload spec
+files = {'spec_file': open('openapi.yaml', 'rb')}
+r = requests.post('http://127.0.0.1:5000/api/upload', files=files)
+session_id = r.json()['session_id']
+
+# 2. Run tests
+payload = {
+    'session_id': session_id,
+    'base_url': 'http://127.0.0.1:8080/api/v1',
+    'credentials': [
+        {'username': 'admin@gmail.com', 'password': '123456', 'role': 'admin'}
+    ],
+    'test_types': ['auth', 'authz', 'idor']
+}
+r = requests.post('http://127.0.0.1:5000/api/test', json=payload)
+
+# 3. Download report
+report = f"http://127.0.0.1:5000/api/download/{session_id}/overview"</pre>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2>Sẵn sàng kiểm tra API?</h2>
+            <p>Khởi động web server và bắt đầu test ngay!</p>
+            <a href="/" class="cta-button">Bắt Đầu Ngay →</a>
+        </div>
+
+        <!-- Documentation Links -->
+        <div class="screenshot-section">
+            <h2>📚 Documentation</h2>
+            <ul class="features-list">
+                <li><strong>QUICK_START_WEB.md</strong> - Hướng dẫn nhanh</li>
+                <li><strong>WEB_INTERFACE_README.md</strong> - Documentation đầy đủ</li>
+                <li><strong>CHANGELOG.md</strong> - Version history</li>
+                <li><strong>README.md</strong> - Tổng quan project</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; color: white; padding: 40px 0;">
+            <p style="font-size: 1.1em;">Made with ❤️ for API Security</p>
+            <p style="opacity: 0.8; margin-top: 10px;">Version 2.0.0 - Web Interface</p>
+        </div>
+    </div>
+</body>
+</html>

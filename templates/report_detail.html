@@ -368,9 +368,10 @@
         <div style="flex: 1;">
           <span class="filter-label">🎯 Lọc theo mức độ:</span>
           <button class="filter-btn severity-filter active" data-severity="all" onclick="filterBySeverity('all')">Tất cả ({{ findings|length }})</button>
-          <button class="filter-btn severity-filter" data-severity="critical" onclick="filterBySeverity('critical')">Critical</button>
-          <button class="filter-btn severity-filter" data-severity="high" onclick="filterBySeverity('high')">High</button>
-          <button class="filter-btn severity-filter" data-severity="medium" onclick="filterBySeverity('medium')">Medium</button>
+          <button class="filter-btn severity-filter" data-severity="critical" onclick="filterBySeverity('critical')">🔴 Nghiêm trọng</button>
+          <button class="filter-btn severity-filter" data-severity="high" onclick="filterBySeverity('high')">🟠 Cao</button>
+          <button class="filter-btn severity-filter" data-severity="medium" onclick="filterBySeverity('medium')">🟡 Trung bình</button>
+          <button class="filter-btn severity-filter" data-severity="low" onclick="filterBySeverity('low')">🟢 Thấp</button>
         </div>
         <div style="margin-left: auto;">
           <span class="filter-label">🔍 Lọc theo loại:</span>
@@ -405,15 +406,25 @@
       <div id="vuln-{{ loop.index0 }}" class="vuln-card {{ finding.severity|lower }}" data-severity="{{ finding.severity|lower }}" data-type="{{ finding.type }}" style="display: none;">
         <div class="vuln-header">
           <div class="vuln-title">
-            <div class="vuln-type">🔴 {{ finding.type }}</div>
+            <div class="vuln-type">🔴 {{ finding.vulnerability or finding.type }}</div>
             {% if finding.endpoint %}
             <div class="vuln-endpoint">🎯 {{ finding.endpoint }}</div>
             {% else %}
-            <div class="vuln-endpoint" style="color: #888;">Endpoint: Not specified</div>
+            <div class="vuln-endpoint" style="color: #888;">Endpoint: Không xác định</div>
             {% endif %}
           </div>
           <div class="severity-badge severity-{{ finding.severity|lower }}">
+            {% if finding.severity == 'CRITICAL' %}
+            🔴 NGHIÊM TRỌNG
+            {% elif finding.severity == 'HIGH' %}
+            🟠 CAO
+            {% elif finding.severity == 'MEDIUM' %}
+            🟡 TRUNG BÌNH
+            {% elif finding.severity == 'LOW' %}
+            🟢 THẤP
+            {% else %}
             {{ finding.severity }}
+            {% endif %}
           </div>
         </div>
         
@@ -428,6 +439,63 @@
         {% endif %}
         
         <div class="vuln-details">
+          <!-- NEW FIELDS - Role, Expected, Actual -->
+          {% if finding.role %}
+          <div class="detail-item">
+            <div class="detail-label">👤 Vai trò có thể khai thác</div>
+            <div class="detail-value" style="background: rgba(255,193,7,0.1); color: #ffc107; padding: 6px 10px; border-radius: 4px;">{{ finding.role }}</div>
+          </div>
+          {% endif %}
+          
+          {% if finding.expected %}
+          <div class="detail-item">
+            <div class="detail-label">✅ Hành vi mong đợi</div>
+            <div class="detail-value" style="color: #4caf50;">{{ finding.expected }}</div>
+          </div>
+          {% endif %}
+          
+          {% if finding.actual %}
+          <div class="detail-item">
+            <div class="detail-label">🚨 Hành vi thực tế (LỖ HỔNG)</div>
+            <div class="detail-value" style="background: rgba(244,67,54,0.1); color: #f44336; padding: 6px 10px; border-radius: 4px; font-weight: bold;">{{ finding.actual }}</div>
+          </div>
+          {% endif %}
+          
+          {% if finding.method %}
+          <div class="detail-item">
+            <div class="detail-label">🔧 HTTP Method</div>
+            <div class="detail-value code">{{ finding.method }}</div>
+          </div>
+          {% endif %}
+          
+          {% if finding.parameter %}
+          <div class="detail-item">
+            <div class="detail-label">📝 Tham số lỗi</div>
+            <div class="detail-value code">{{ finding.parameter }}</div>
+          </div>
+          {% endif %}
+          
+          {% if finding.payload %}
+          <div class="detail-item">
+            <div class="detail-label">💣 Payload tấn công</div>
+            <div class="detail-value code" style="background: rgba(255,152,0,0.1); color: #ff9800; padding: 6px 10px; border-radius: 4px; word-break: break-all;">{{ finding.payload }}</div>
+          </div>
+          {% endif %}
+          
+          {% if finding.evidence %}
+          <div class="detail-item">
+            <div class="detail-label">🔍 Bằng chứng</div>
+            <div class="detail-value" style="background: rgba(33,150,243,0.1); color: #2196f3; padding: 8px 12px; border-radius: 4px; font-family: monospace; font-size: 0.9em; white-space: pre-wrap; word-break: break-word;">{{ finding.evidence }}</div>
+          </div>
+          {% endif %}
+          
+          {% if finding.remediation %}
+          <div class="detail-item" style="border-top: 2px solid rgba(76,175,80,0.3); margin-top: 15px; padding-top: 15px;">
+            <div class="detail-label" style="color: #4caf50; font-size: 1.1em;">💊 Cách khắc phục</div>
+            <div class="detail-value" style="background: rgba(76,175,80,0.1); color: #fff; padding: 12px; border-radius: 6px; line-height: 1.6;">{{ finding.remediation }}</div>
+          </div>
+          {% endif %}
+          
           {% if finding.details is mapping %}
             {% if finding.details.role %}
             <div class="detail-item">
@@ -732,10 +800,12 @@ User-Agent: SecurityTester/1.0</pre>
       const criticalCount = allVulns.filter(v => v.dataset.severity === 'critical').length;
       const highCount = allVulns.filter(v => v.dataset.severity === 'high').length;
       const mediumCount = allVulns.filter(v => v.dataset.severity === 'medium').length;
+      const lowCount = allVulns.filter(v => v.dataset.severity === 'low').length;
       
-      document.querySelector('[data-severity="critical"]').textContent = 'Critical (' + criticalCount + ')';
-      document.querySelector('[data-severity="high"]').textContent = 'High (' + highCount + ')';
-      document.querySelector('[data-severity="medium"]').textContent = 'Medium (' + mediumCount + ')';
+      document.querySelector('[data-severity="critical"]').textContent = '🔴 Nghiêm trọng (' + criticalCount + ')';
+      document.querySelector('[data-severity="high"]').textContent = '🟠 Cao (' + highCount + ')';
+      document.querySelector('[data-severity="medium"]').textContent = '🟡 Trung bình (' + mediumCount + ')';
+      document.querySelector('[data-severity="low"]').textContent = '🟢 Thấp (' + lowCount + ')';
     }
 
     function filterBySeverity(severity) {
