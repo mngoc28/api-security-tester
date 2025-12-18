@@ -34,6 +34,17 @@ def is_safe_to_test(method: str, endpoint: str, resource_id: str = None) -> bool
     if not SAFE_MODE:
         return True
     
+    # WHITELIST: Cho phép test PUT companies (để test HPE giữa HR1 và HR2)
+    # Đây là test quan trọng và companies không có data nhạy cảm như users/roles
+    if method.upper() == "PUT" and "/companies" in endpoint.lower():
+        logger_msg = f"✓ Cho phép test PUT companies (HPE test): {endpoint}"
+        try:
+            from core.utils import logger
+            logger.info(logger_msg)
+        except:
+            print(logger_msg)
+        return True
+    
     # Nếu READ_ONLY, chỉ cho phép GET, HEAD, OPTIONS (read operations)
     if READ_ONLY_MODE and method.upper() not in ["GET", "HEAD", "OPTIONS"]:
         return False

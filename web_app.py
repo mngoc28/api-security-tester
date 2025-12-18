@@ -19,6 +19,7 @@ from core.token_utils import extract_token_from_json
 from core.auth_tests import comprehensive_auth_test
 from core.advanced_authz import comprehensive_authorization_test
 from core.hr_tests import comprehensive_hr_authorization_test
+from core.user_tests import comprehensive_user_authorization_test
 from core.report_generator import generate_two_page_reports
 
 # Import new detection modules
@@ -311,31 +312,93 @@ def run_test():
             all_findings.extend(authz_findings)
         
         if 'hr' in test_types and len(tokens) >= 1:
+            logger.info("="*60)
             logger.info("Running HR authorization tests...")
+            logger.info("="*60)
+            
             # Find tokens by role
-            hr_token = None
+            hr_tokens_dict = {}  # Dict to store multiple HR tokens
             user_token = None
             admin_token = None
             
-            for token_info in tokens:
+            for idx, token_info in enumerate(tokens):
                 role = token_info.get('role', 'user')
-                if role == 'hr' and hr_token is None:
-                    hr_token = token_info['token']
+                username = token_info.get('username', f'user{idx}')
+                logger.info(f"  Token {idx+1}: username={username}, role={role}")
+                
+                if role == 'hr':
+                    # Store all HR tokens with key like hr1, hr2, hr3...
+                    hr_key = f"hr{len([k for k in hr_tokens_dict.keys() if k.startswith('hr')]) + 1}"
+                    hr_tokens_dict[hr_key] = token_info['token']
+                    logger.info(f"    ✓ Added as {hr_key} for HPE testing")
                 elif role == 'user' and user_token is None:
                     user_token = token_info['token']
                 elif role == 'admin' and admin_token is None:
                     admin_token = token_info['token']
             
+            logger.info(f"📊 Summary: {len(hr_tokens_dict)} HR token(s), user_token={'Yes' if user_token else 'No'}, admin_token={'Yes' if admin_token else 'No'}")
+            
+            # Get first HR token for backward compatibility
+            first_hr_token = list(hr_tokens_dict.values())[0] if hr_tokens_dict else None
+            
             # Need at least HR token and one other token
-            if hr_token and (user_token or admin_token):
+            if first_hr_token and (user_token or admin_token):
+                logger.info(f"✅ Running comprehensive HR tests...")
+                logger.info(f"   - HR tokens for HPE test: {list(hr_tokens_dict.keys())}")
+                logger.info(f"   - Will pass hr_tokens dict: {'Yes' if len(hr_tokens_dict) > 1 else 'No (need 2+ HR)'}")
+                
+                # Pass multiple HR tokens if available
                 hr_findings = comprehensive_hr_authorization_test(
-                    hr_token,
-                    user_token or admin_token,
-                    admin_token
+                    hr_token=first_hr_token,
+                    user_token=user_token or admin_token,
+                    admin_token=admin_token,
+                    hr_tokens=hr_tokens_dict if len(hr_tokens_dict) > 1 else None
                 )
                 all_findings.extend(hr_findings)
+                logger.info(f"HR tests completed: {len(hr_findings)} findings")
             else:
-                logger.warning("Advanced tests require at least 2 different role tokens")
+                logger.warning("❌ Cannot run HR tests - requires at least 1 HR token + (user or admin) token")
+                logger.warning(f"   HR tokens: {len(hr_tokens_dict)}, user_token: {user_token is not None}, admin_token: {admin_token is not None}")
+
+        if 'user' in test_types and len(tokens) >= 1:
+            logger.info("="*60)
+            logger.info("Running User Resume authorization tests...")
+            logger.info("="*60)
+            
+            # Find tokens by role
+            user_tokens_dict = {}  # Dict to store multiple User tokens
+            
+            for idx, token_info in enumerate(tokens):
+                role = token_info.get('role', 'user')
+                username = token_info.get('username', f'user{idx}')
+                logger.info(f"  Token {idx+1}: username={username}, role={role}")
+                
+                if role == 'user':
+                    # Store all User tokens with key like user1, user2, user3...
+                    user_key = f"user{len([k for k in user_tokens_dict.keys() if k.startswith('user')]) + 1}"
+                    user_tokens_dict[user_key] = token_info['token']
+                    logger.info(f"    ✓ Added as {user_key} for HPE testing")
+            
+            logger.info(f"📊 Summary: {len(user_tokens_dict)} User token(s)")
+            
+            # Get first User token for backward compatibility
+            first_user_token = list(user_tokens_dict.values())[0] if user_tokens_dict else None
+            
+            if first_user_token:
+                logger.info(f"✅ Running comprehensive User Resume tests...")
+                logger.info(f"   - User tokens for HPE test: {list(user_tokens_dict.keys())}")
+                logger.info(f"   - Will pass user_tokens dict: {'Yes' if len(user_tokens_dict) > 1 else 'No (need 2+ User)'}")
+                
+                # Pass multiple User tokens if available
+                user_findings = comprehensive_user_authorization_test(
+                    user_token=first_user_token,
+                    user_tokens=user_tokens_dict if len(user_tokens_dict) > 1 else None
+                )
+                all_findings.extend(user_findings)
+                logger.info(f"User Resume tests completed: {len(user_findings)} findings")
+            else:
+                logger.warning("❌ Cannot run User Resume tests - requires at least 1 User token")
+                logger.warning(f"   User tokens: {len(user_tokens_dict)}")
         
         # NEW TESTS - Injection vulnerabilities
         if 'injection' in test_types and len(tokens) >= 1:
@@ -553,24 +616,99 @@ def view_findings(session_id):
         findings = results.get('findings', [])
         base_url = session.get('base_url', 'N/A')
         
+        # Helper function to clean and format evidence
+        def clean_evidence(finding):
+            """Clean up evidence text for better display"""
+            evidence = finding.get('evidence', '')
+            if isinstance(evidence, str):
+                # Remove excessive unicode escapes and format lines
+                evidence = evidence.replace('\\n', '\n')
+                evidence = evidence.replace('\\u', '')
+                # Limit length
+                if len(evidence) > 1500:
+                    evidence = evidence[:1500] + '\n\n... (truncated for readability)'
+            return evidence
+        
         # Phân loại findings
         rbac_findings = []
         hpe_findings = []
+        info_findings = []  # For TEST_SKIPPED and other INFO level findings
         
         for finding in findings:
             finding_type = finding.get('type', '').upper()
             severity = finding.get('severity', '').upper()
             
+            # 🔍 FILTER: Bỏ qua FALSE POSITIVE IDOR (public API)
+            # Nếu owner_response == attacker_response → KHÔNG PHẢI LỖ HỔNG
+            if 'IDOR' in finding_type:
+                evidence = finding.get('evidence', {})
+                owner_resp = evidence.get('owner_response', {})
+                attacker_resp = evidence.get('attacker_response', {})
+                
+                # So sánh owner và attacker response
+                if owner_resp and attacker_resp:
+                    # Nếu giống nhau hoặc cả 2 đều trống → Public API, không phải lỗ hổng
+                    owner_data = owner_resp.get('data', {})
+                    attacker_data = attacker_resp.get('data', {})
+                    
+                    # Check if both are empty or identical
+                    if owner_data == attacker_data:
+                        logger.info(f"⚠️  Filtered FALSE POSITIVE IDOR: {finding.get('endpoint', 'Unknown')} - Public API (owner == attacker)")
+                        continue  # Skip this finding - it's a false positive
+            
+            # INFO/WARNING: Test skipped, configuration issues
+            if finding_type == 'TEST_SKIPPED' or severity == 'INFO' or severity == 'WARNING':
+                info_findings.append(finding)
             # HPE: Horizontal Privilege Escalation (IDOR)
-            if 'IDOR' in finding_type or 'HORIZONTAL' in finding_type.upper():
+            elif 'IDOR' in finding_type or 'HORIZONTAL' in finding_type.upper():
+                # Clean up evidence for better display
+                if finding.get('evidence'):
+                    finding['evidence'] = clean_evidence(finding)
+                
+                # Create clean summary for HPE findings
+                endpoint = finding.get('endpoint', '')
+                details = finding.get('details', {})
+                
+                # Detect if it's resume or company test
+                if 'resume' in endpoint.lower():
+                    # User Resume HPE test
+                    finding['evidence_summary'] = f"""
+🎯 Attack: user1 → user2
+📌 Target: Resume ID {details.get('victim_resume_id', 'N/A')}
+🔴 Result: HTTP {details.get('actual_status', 'N/A')} (Expected: 403)
+⚠️ Impact: Attacker can modify victim's resume data
+                    """.strip()
+                elif 'company' in endpoint.lower() or 'companies' in endpoint.lower():
+                    # HR Company HPE test
+                    finding['evidence_summary'] = f"""
+🎯 Attack: hr1 → hr2
+📌 Target: Company ID {details.get('victim_company_id', 'N/A')}
+🔴 Result: HTTP {details.get('actual_status', 'N/A')} (Expected: 403)
+⚠️ Impact: Attacker can modify victim's company data
+                    """.strip()
+                else:
+                    # Generic HPE
+                    finding['evidence_summary'] = f"""
+🎯 Attack: {details.get('attacker_user', 'N/A')} → {details.get('victim_user', 'N/A')}
+🔴 Result: HTTP {details.get('actual_status', 'N/A')} (Expected: 403)
+⚠️ Impact: Horizontal Privilege Escalation detected
+                    """.strip()
+                
                 hpe_findings.append(finding)
             # RBAC: Authorization bypass
             elif 'AUTHORIZATION' in finding_type or 'RBAC' in finding_type:
+                # Clean up evidence
+                if finding.get('evidence'):
+                    finding['evidence'] = clean_evidence(finding)
                 rbac_findings.append(finding)
             # Fallback: phân loại theo severity
             elif severity == 'CRITICAL':
+                if finding.get('evidence'):
+                    finding['evidence'] = clean_evidence(finding)
                 hpe_findings.append(finding)
             elif severity == 'HIGH':
+                if finding.get('evidence'):
+                    finding['evidence'] = clean_evidence(finding)
                 rbac_findings.append(finding)
         
         # Đếm số endpoints được test
@@ -586,8 +724,10 @@ def view_findings(session_id):
             timestamp=datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
             rbac_findings=rbac_findings,
             hpe_findings=hpe_findings,
+            info_findings=info_findings,
             rbac_count=len(rbac_findings),
             hpe_count=len(hpe_findings),
+            info_count=len(info_findings),
             total_endpoints=len(tested_endpoints)
         )
     except Exception as e:

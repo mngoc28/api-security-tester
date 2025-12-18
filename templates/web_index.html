@@ -354,10 +354,33 @@
             <div class="form-group">
                 <label>Thông tin đăng nhập (Credentials):</label>
                 <div class="credentials-container" id="credentials-container">
+                    <!-- Admin credential (empty) -->
                     <div class="credential-item">
                         <div>
                             <label>Username/Email:</label>
-                            <input type="text" class="cred-username" placeholder="admin@example.com" value="admin@gmail.com">
+                            <input type="text" class="cred-username" placeholder="admin@example.com">
+                        </div>
+                        <div>
+                            <label>Password:</label>
+                            <input type="password" class="cred-password" placeholder="password">
+                        </div>
+                        <div>
+                            <label>Role:</label>
+                            <select class="cred-role">
+                                <option value="admin" selected>Admin</option>
+                                <option value="user">User</option>
+                                <option value="hr">HR</option>
+                                <option value="guest">Guest</option>
+                            </select>
+                        </div>
+                        <button class="btn-remove" onclick="removeCredential(this)" style="display: block;">Xóa</button>
+                    </div>
+                    
+                    <!-- HR1 credential (pre-filled) -->
+                    <div class="credential-item">
+                        <div>
+                            <label>Username/Email:</label>
+                            <input type="text" class="cred-username" placeholder="hr1@example.com" value="hr1@gmail.com">
                         </div>
                         <div>
                             <label>Password:</label>
@@ -368,17 +391,84 @@
                             <select class="cred-role">
                                 <option value="admin">Admin</option>
                                 <option value="user">User</option>
+                                <option value="hr" selected>HR</option>
+                                <option value="guest">Guest</option>
+                            </select>
+                        </div>
+                        <button class="btn-remove" onclick="removeCredential(this)" style="display: block;">Xóa</button>
+                    </div>
+                    
+                    <!-- HR2 credential (pre-filled) -->
+                    <div class="credential-item">
+                        <div>
+                            <label>Username/Email:</label>
+                            <input type="text" class="cred-username" placeholder="hr2@example.com" value="hr2@gmail.com">
+                        </div>
+                        <div>
+                            <label>Password:</label>
+                            <input type="password" class="cred-password" placeholder="password" value="123456">
+                        </div>
+                        <div>
+                            <label>Role:</label>
+                            <select class="cred-role">
+                                <option value="admin">Admin</option>
+                                <option value="user">User</option>
+                                <option value="hr" selected>HR</option>
+                                <option value="guest">Guest</option>
+                            </select>
+                        </div>
+                        <button class="btn-remove" onclick="removeCredential(this)" style="display: block;">Xóa</button>
+                    </div>
+                    
+                    <!-- User1 credential (pre-filled) -->
+                    <div class="credential-item">
+                        <div>
+                            <label>Username/Email:</label>
+                            <input type="text" class="cred-username" placeholder="user1@example.com" value="user1@gmail.com">
+                        </div>
+                        <div>
+                            <label>Password:</label>
+                            <input type="password" class="cred-password" placeholder="password" value="123456">
+                        </div>
+                        <div>
+                            <label>Role:</label>
+                            <select class="cred-role">
+                                <option value="admin">Admin</option>
+                                <option value="user" selected>User</option>
                                 <option value="hr">HR</option>
                                 <option value="guest">Guest</option>
                             </select>
                         </div>
-                        <button class="btn-remove" onclick="removeCredential(this)" style="display: none;">Xóa</button>
+                        <button class="btn-remove" onclick="removeCredential(this)" style="display: block;">Xóa</button>
+                    </div>
+                    
+                    <!-- User2 credential (pre-filled) -->
+                    <div class="credential-item">
+                        <div>
+                            <label>Username/Email:</label>
+                            <input type="text" class="cred-username" placeholder="user2@example.com" value="user2@gmail.com">
+                        </div>
+                        <div>
+                            <label>Password:</label>
+                            <input type="password" class="cred-password" placeholder="password" value="123456">
+                        </div>
+                        <div>
+                            <label>Role:</label>
+                            <select class="cred-role">
+                                <option value="admin">Admin</option>
+                                <option value="user" selected>User</option>
+                                <option value="hr">HR</option>
+                                <option value="guest">Guest</option>
+                            </select>
+                        </div>
+                        <button class="btn-remove" onclick="removeCredential(this)" style="display: block;">Xóa</button>
                     </div>
                 </div>
                 <button class="btn-add" onclick="addCredential()">+ Thêm tài khoản</button>
             </div>
 
-            <div class="form-group">
+            <!-- Auto-run all tests (checkboxes hidden) -->
+            <div class="form-group" style="display: none;">
                 <label>Loại kiểm tra:</label>
                 <div class="test-options">
                     <div class="checkbox-group">
@@ -394,8 +484,12 @@
                         <label for="test-idor">IDOR Tests</label>
                     </div>
                     <div class="checkbox-group">
-                        <input type="checkbox" id="test-hr">
-                        <label for="test-hr">Advanced Tests</label>
+                        <input type="checkbox" id="test-hr" checked>
+                        <label for="test-hr">HR Authorization</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="test-user" checked>
+                        <label for="test-user">User Resume Authorization</label>
                     </div>
                 </div>
             </div>
@@ -627,6 +721,27 @@
             if (document.getElementById('test-authz').checked) testTypes.push('authz');
             if (document.getElementById('test-idor').checked) testTypes.push('idor');
             if (document.getElementById('test-hr').checked) testTypes.push('hr');
+            if (document.getElementById('test-user').checked) testTypes.push('user');
+
+            // ⚠️ VALIDATION: Check if HR test is selected but insufficient HR credentials
+            if (testTypes.includes('hr')) {
+                const hrCount = credentials.filter(c => c.role === 'hr').length;
+                if (hrCount < 2) {
+                    const confirmMsg = `⚠️ CẢNH BÁO: Test HR Authorization (HPE) cần ít nhất 2 HR credentials!\n\n` +
+                        `Hiện tại: ${hrCount} HR credential(s)\n` +
+                        `Cần: 2+ HR credentials\n\n` +
+                        `Test "hr1 có thể sửa company của hr2" sẽ BỊ BỎ QUA nếu không đủ 2 HR.\n\n` +
+                        `Bạn có muốn tiếp tục test với ${hrCount} HR credential(s) không?\n` +
+                        `(Các test khác vẫn chạy bình thường)`;
+                    
+                    if (!confirm(confirmMsg)) {
+                        return; // User cancelled
+                    }
+                    
+                    // Show warning but continue
+                    console.warn('⚠️ Running HR test with insufficient credentials. HPE test will be skipped.');
+                }
+            }
 
             // Show loading overlay
             document.getElementById('loading-overlay').style.display = 'flex';

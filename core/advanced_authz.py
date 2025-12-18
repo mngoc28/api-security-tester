@@ -150,16 +150,34 @@ def test_horizontal_privilege_escalation(endpoint: str, method: str, user_tokens
                 
                 # If can access others' resource -> Security issue!
                 if resp.status_code in [200, 201, 204]:
+                    # Tạo mô tả attack scenario chi tiết
+                    attack_scenario = f"""Kịch bản tấn công chi tiết:
+1. Attacker đăng nhập với tài khoản hợp lệ (User ID: {user_id}, Role: {role})
+2. Attacker lấy được JWT token của chính mình
+3. Attacker gửi request: {method} {test_endpoint}
+4. API trả về HTTP {resp.status_code} và dữ liệu của User {resource_id}
+5. Attacker có thể lặp lại với nhiều resource IDs khác để thu thập dữ liệu của nhiều users"""
+                    
+                    exploitation_steps = f"""Các bước khai thác lỗ hổng:
+→ Bước 1: Login với tài khoản bất kỳ để lấy valid JWT token
+→ Bước 2: Phân tích API endpoint pattern: {method} {endpoint}
+→ Bước 3: Thử các resource IDs khác nhau (brute-force): {endpoint.replace('{id}', '1')}, {endpoint.replace('{id}', '2')}, {endpoint.replace('{id}', '3')}, ...
+→ Bước 4: API trả về dữ liệu của users khác mà không kiểm tra ownership
+→ Bước 5: Attacker có thể dump toàn bộ database bằng cách iterate qua tất cả IDs"""
+                    
                     findings.append({
                         "vulnerability": f"Horizontal Privilege Escalation (IDOR)",
                         "type": "HORIZONTAL_PRIVILEGE_ESCALATION",
                         "severity": "CRITICAL",
                         "endpoint": test_endpoint,
+                        "vulnerable_endpoint_pattern": f"{method} {endpoint}",
                         "method": method,
                         "role": f"User {user_id} (Role: {role})",
                         "expected": f"User {user_id} KHÔNG NÊN truy cập được resource của user {resource_id} (HTTP 403)",
                         "actual": f"User {user_id} ĐÃ truy cập THÀNH CÔNG resource của user {resource_id} (HTTP {resp.status_code})",
                         "evidence": f"Request: {method} {test_endpoint} với token của user {user_id}\nResponse: HTTP {resp.status_code}\nResource owner: User {resource_id}\nAttacker: User {user_id} (role: {role})",
+                        "attack_scenario": attack_scenario,
+                        "exploitation_steps": exploitation_steps,
                         "description": f"LỖ HỔNG NGHIÊM TRỌNG: User {user_id} (vai trò: {role}) có thể truy cập và đọc dữ liệu của user {resource_id}. "\
                                      f"API endpoint {method} {test_endpoint} không kiểm tra ownership, cho phép user này xem dữ liệu của user khác. "\
                                      f"Đây là lỗ hổng Horizontal Privilege Escalation (IDOR) - attacker có thể brute-force resource IDs để truy cập toàn bộ dữ liệu người dùng khác.",
@@ -175,6 +193,7 @@ def test_horizontal_privilege_escalation(endpoint: str, method: str, user_tokens
                             "victim_resource_id": resource_id,
                             "method": method,
                             "endpoint": test_endpoint,
+                            "endpoint_pattern": endpoint,
                             "expected_access": False,
                             "actual_access": True,
                             "expected_status": "403 Forbidden",

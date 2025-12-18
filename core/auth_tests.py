@@ -8,6 +8,8 @@ from core.token_utils import looks_like_jwt, tamper_jwt_change_role, extract_tok
 from core.utils import logger
 from config.safe_mode import is_safe_to_test
 from config.permissions import is_public_endpoint
+# Import helper to check if data is private vs public
+from core.idor import _is_user_specific_data
 import time
 import json
 import base64
@@ -370,18 +372,46 @@ def test_horizontal_privilege_escalation(owner_token: str, attacker_token: str, 
             owner_data = result["tests"]["owner"]["body"]
             attacker_data = result["tests"]["attacker"]["body"]
             
-            # Simple check: if response is similar, it's a vulnerability
+            # Check if responses are identical
             if owner_data == attacker_data:
-                result["issue"] = {
-                    "type": "IDOR",
-                    "severity": "CRITICAL",
-                    "description": "Attacker can access owner's data with their own valid token",
-                    "evidence": {
-                        "owner_response": owner_data,
-                        "attacker_response": attacker_data
+                # CRITICAL: Check if this is actually PRIVATE data or just PUBLIC data
+                # Use the same logic as core/idor.py to avoid false positives
+                is_private = _is_user_specific_data(owner_data, owner_id="owner", tested_id="attacker")
+                
+                if is_private:
+                    # This is a real IDOR - identical responses contain PRIVATE data
+                    attack_scenario = f"""Kịch bản tấn công chi tiết:
+1. Attacker đăng nhập với tài khoản hợp lệ của riêng họ
+2. Attacker lấy được JWT token hợp lệ từ phiên đăng nhập
+3. Attacker gửi request: {method} {path}
+4. API trả về HTTP {attacker_resp.status_code} với dữ liệu PRIVATE của owner
+5. Attacker có thể lặp lại với nhiều resource IDs khác để thu thập dữ liệu của nhiều users"""
+                    
+                    exploitation_steps = f"""Các bước khai thác lỗ hổng:
+→ Bước 1: Login với tài khoản bất kỳ để lấy valid JWT token
+→ Bước 2: Phân tích API endpoint: {method} {path}
+→ Bước 3: Thử các resource IDs khác nhau trong path
+→ Bước 4: API trả về dữ liệu PRIVATE của users khác mà không kiểm tra ownership
+→ Bước 5: Attacker có thể dump toàn bộ database bằng cách iterate qua tất cả IDs"""
+                    
+                    result["issue"] = {
+                        "type": "IDOR",
+                        "severity": "CRITICAL",
+                        "description": "Kẻ tấn công có thể truy cập dữ liệu PRIVATE của chủ sở hữu token hợp lệ của riêng họ",
+                        "attack_scenario": attack_scenario,
+                        "exploitation_steps": exploitation_steps,
+                        "vulnerable_endpoint_pattern": f"{method} {path}",
+                        "evidence": {
+                            "owner_response": owner_data,
+                            "attacker_response": attacker_data
+                        }
                     }
-                }
-                return result
+                    return result
+                else:
+                    # Responses are identical BUT it's PUBLIC data (skills, jobs, companies)
+                    # This is NOT a vulnerability - skip reporting
+                    logger.debug(f"✓ Skipped IDOR for {path} - identical responses but PUBLIC data (skills/jobs/companies/etc.)")
+                    return None
         except Exception as e:
             logger.debug(f"Lỗi so sánh leo thang đặc quyền: {e}")
     
